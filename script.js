@@ -42,373 +42,187 @@ const works = [
 // ============================
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const lerp = (a, b, t) => a + (b - a) * t;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const isTouch = matchMedia("(pointer: coarse)").matches;
 function esc(t) {   // 文字をそのまま表示する（HTMLとして解釈させない）
-  return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-
-// 動きの一時停止（ボタン、または端末の「動きを減らす」設定）
-const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
-let userPaused = false;
-const isPaused = () => userPaused || motionQuery.matches;
-const pauseListeners = [];
-function applyPause() {
-  document.documentElement.classList.toggle("motion-paused", isPaused());
-  const t = $("#motion-toggle");
-  t.setAttribute("aria-pressed", String(userPaused));
-  t.textContent = userPaused ? "動きを再開" : "動きを止める";
-  pauseListeners.forEach((fn) => fn(isPaused()));
-}
-$("#motion-toggle").addEventListener("click", () => { userPaused = !userPaused; applyPause(); });
-motionQuery.addEventListener("change", applyPause);
+const pad = (n) => String(n).padStart(2, "0");
+const color = (v, d) => (/^#[0-9a-f]{3,8}$/i.test(v || "") ? v : d);   // 色の欄には色の値だけを通す
 
 // ============================
-// 作品ごとのポスター（画像がないときに自動で描く）
+// 作品ごとのイメージ（画像がないときに自動で描く）
+//   作品を表す1文字（glyph）と色（palette）で、作品ごとに違う図柄にする
 // ============================
 function poster(work, i) {
-  if (work.image) return `<img src="${esc(work.image)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
-  const [a, b, c] = work.palette || ["#ff4a1c", "#f2efe8", "#141413"];
+  if (work.image) return `<img src="${esc(work.image)}" alt="" loading="lazy">`;
+  const p = work.palette || [];
+  const a = color(p[0], "#141414"), b = color(p[1], "#f5f5f5"), c = color(p[2], "#141414");
   const g = esc(work.glyph || [...work.title][0]);
-  const no = String(i + 1).padStart(2, "0");
-  const t = esc(work.title);
+  const font = `font-family="Shippori Mincho, serif" font-weight="800"`;
   const layouts = [
-    `<circle cx="300" cy="330" r="230" fill="${a}"/><text x="300" y="420" font-size="300" text-anchor="middle" fill="${b}" font-family="Zen Old Mincho, serif" font-weight="900">${g}</text>`,
-    `<rect x="0" y="0" width="600" height="420" fill="${a}"/><text x="40" y="560" font-size="380" fill="${c}" font-family="Zen Old Mincho, serif" font-weight="900">${g}</text>`,
-    `<text x="300" y="520" font-size="520" text-anchor="middle" fill="none" stroke="${a}" stroke-width="3" font-family="Zen Old Mincho, serif" font-weight="900">${g}</text><circle cx="470" cy="160" r="46" fill="${a}"/>`,
-    `<path d="M0 750 L600 120 L600 750 Z" fill="${a}"/><text x="60" y="380" font-size="300" fill="${c}" font-family="Zen Old Mincho, serif" font-weight="900">${g}</text>`,
-    `<g fill="${a}">${Array.from({ length: 6 }, (_, k) => `<rect x="${k * 100}" y="0" width="50" height="750" opacity="${0.25 + k * 0.12}"/>`).join("")}</g><text x="300" y="470" font-size="330" text-anchor="middle" fill="${c}" font-family="Zen Old Mincho, serif" font-weight="900">${g}</text>`,
+    `<circle cx="300" cy="375" r="230" fill="${a}"/><text x="300" y="465" font-size="300" text-anchor="middle" fill="${b}" ${font}>${g}</text>`,
+    `<rect x="0" y="0" width="600" height="420" fill="${a}"/><text x="40" y="620" font-size="360" fill="${c}" ${font}>${g}</text>`,
+    `<text x="300" y="560" font-size="500" text-anchor="middle" fill="none" stroke="${a}" stroke-width="3" ${font}>${g}</text><circle cx="470" cy="160" r="46" fill="${a}"/>`,
+    `<path d="M0 750 L600 120 L600 750 Z" fill="${a}"/><text x="60" y="380" font-size="300" fill="${c}" ${font}>${g}</text>`,
+    `<g fill="${a}">${Array.from({ length: 6 }, (_, k) => `<rect x="${k * 100}" y="0" width="50" height="750" opacity="${0.25 + k * 0.12}"/>`).join("")}</g><text x="300" y="490" font-size="320" text-anchor="middle" fill="${c}" ${font}>${g}</text>`,
   ];
-  const lay = layouts[i % layouts.length];
-  // 版ズレ：同じ図柄を朱色で少しずらして下に敷き、その上に本来の色を刷る
-  const ghost = lay.replace(/fill="(?!none)[^"]*"/g, 'fill="#ff4a1c"').replace(/stroke="[^"]*"/g, 'stroke="#ff4a1c"');
-  return `<svg viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${t} のイメージ">
-    <rect width="600" height="750" fill="${b}"/>
-    <g filter="url(#riso)" opacity=".28" transform="translate(7 5)" style="mix-blend-mode:multiply">${ghost}</g>
-    <g filter="url(#riso)">${lay}</g>
-    <text x="30" y="50" font-size="22" fill="${c}" font-family="JetBrains Mono, monospace">No.${no}</text>
-    <text x="570" y="720" font-size="20" text-anchor="end" fill="${c}" font-family="JetBrains Mono, monospace">${esc(work.category)} / ${esc(work.year)}</text>
-  </svg>`;
+  return `<svg viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="600" height="750" fill="${b}"/>${layouts[i % layouts.length]}</svg>`;
 }
 
 // ============================
-// 作品リスト（インデックス表示・グリッド表示）
+// 作品の詳細（前後の作品へも移動できる）
 // ============================
-let shownWorks = works.slice();   // 詳細画面で前後に移動するための一覧（ログイン後は非公開作品も足す）
-const rowHTML = (w, i, n = 0) => `
-  <li class="index-row" style="--n:${n}">
-    <button class="row-btn" type="button" data-index="${i}" data-cursor="VIEW" aria-haspopup="dialog">
-      <span class="row-no">${String(i + 1).padStart(2, "0")}</span>
-      <span class="row-title">${esc(w.title)}${w.company ? `<span class="row-company">${esc(w.company)}</span>` : ""}</span>
-      <span class="row-cat">${esc(w.category)}</span>
-      <span class="row-year">${esc(w.year)}</span>
-      <span class="row-arrow" aria-hidden="true">→</span>
-    </button>
-  </li>`;
-const cardHTML = (w, i) => `
-  <li data-index="${i}">
-    <button class="card" type="button" data-index="${i}" data-cursor="VIEW" aria-haspopup="dialog">
-      <div class="card-art" aria-hidden="true">${poster(w, i)}</div>
-      <div class="card-meta"><span class="card-title">${esc(w.title)}</span><span class="card-cat">${esc(w.category)} — ${esc(w.year)}</span></div>
-    </button>
-  </li>`;
-const indexEl = $("#works-index");
-const gridEl = $("#works-grid");
-indexEl.innerHTML = works.map((w, i) => rowHTML(w, i)).join("");
-gridEl.innerHTML = works.map(cardHTML).join("");
-$("#works-count").textContent = `( ${String(works.length).padStart(2, "0")} projects )`;
-
-// 表示の切り替え
-$$(".seg-btn").forEach((btn) => btn.addEventListener("click", () => {
-  const grid = btn.dataset.view === "grid";
-  $$(".seg-btn").forEach((b) => { const on = b === btn; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
-  indexEl.hidden = grid; gridEl.hidden = !grid;
-}));
-
-// シャッフル：並びをランダムに入れ替え、元の位置からなめらかに動かす（FLIPという手法）
-$("#shuffle").addEventListener("click", () => {
-  const list = indexEl.hidden ? gridEl : indexEl;
-  const items = [...list.children];
-  const before = new Map(items.map((el) => [el, el.getBoundingClientRect()]));
-  for (let k = items.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [items[k], items[j]] = [items[j], items[k]]; }
-  items.forEach((el) => list.appendChild(el));
-  if (isPaused()) return;
-  items.forEach((el) => {
-    const a = before.get(el), b = el.getBoundingClientRect();
-    el.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: "none" }],
-      { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" });
-  });
-});
-
-// グリッドのカードを、マウスの位置に合わせて少し傾ける
-gridEl.addEventListener("pointermove", (e) => {
-  const art = e.target.closest(".card")?.querySelector(".card-art");
-  if (!art || isPaused()) return;
-  const r = art.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-  art.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-});
-gridEl.addEventListener("pointerout", (e) => { const art = e.target.closest(".card")?.querySelector(".card-art"); if (art) art.style.transform = ""; });
-
-// ============================
-// 作品の詳細（全画面）
-// ============================
-const detail = $("#detail");
-let current = 0;
+let shownWorks = works.slice();   // 詳細で前後に移動する一覧（ログイン後は非公開作品も足す）
+const modal = $("#modal");
+let openIndex = 0;
 function openWork(i) {
-  const w = shownWorks[i];
-  if (!w) return;
-  current = i;
-  $("#detail-art").innerHTML = poster(w, i);
-  $("#detail-meta").textContent = `No.${String(i + 1).padStart(2, "0")} — ${w.company ? w.company + " — " : ""}${w.category} — ${w.year}`;
-  $("#detail-title").textContent = w.title;
-  $("#detail-desc").textContent = w.desc;
-  $("#detail-role").textContent = w.role;
-  $("#detail-point").textContent = w.point;
-  const link = $("#detail-link");
-  link.hidden = !w.url;
-  if (w.url) link.href = w.url;
-  if (!detail.open) detail.showModal();
-  detail.querySelector(".detail-text").scrollTop = 0;
+  openIndex = (i + shownWorks.length) % shownWorks.length;
+  const w = shownWorks[openIndex];
+  $("#modal-art").innerHTML = poster(w, openIndex);
+  $("#modal-title").textContent = w.title;
+  $("#modal-meta").textContent = [w.company, w.category, w.year].filter(Boolean).join(" — ");
+  $("#modal-desc").textContent = w.desc || "";
+  $("#modal-role").textContent = w.role || "—";
+  $("#modal-point").textContent = w.point || "—";
+  const link = $("#modal-link");
+  const url = /^https?:\/\//.test(w.url || "") ? w.url : "";   // http(s) のURLだけリンクにする
+  link.hidden = !url;
+  if (url) link.href = url; else link.removeAttribute("href");
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
 }
-// クリックしたところにインクが飛び散る（入力欄などでは出さない）
-document.addEventListener("pointerdown", (e) => {
-  if (isPaused() || e.target.closest("input, textarea, dialog")) return;
-  const n = 7 + ((Math.random() * 6) | 0);
-  for (let k = 0; k < n; k++) {
-    const el = document.createElement("span");
-    el.className = "splat";
-    const size = k === 0 ? 14 + Math.random() * 10 : 3 + Math.random() * 8;
-    const a = Math.random() * Math.PI * 2, dist = k === 0 ? 0 : 16 + Math.random() * 46;
-    el.style.width = el.style.height = `${size}px`;
-    el.style.background = Math.random() < 0.7 ? "var(--accent)" : "var(--ink)";
-    document.body.appendChild(el);
-    const x = e.clientX - size / 2, y = e.clientY - size / 2;
-    el.animate([
-      { transform: `translate(${x}px, ${y}px) scale(.2)`, opacity: 1 },
-      { transform: `translate(${x + Math.cos(a) * dist}px, ${y + Math.sin(a) * dist}px) scale(1, ${0.8 + Math.random() * 0.5})`, opacity: 0.95, offset: 0.25 },
-      { transform: `translate(${x + Math.cos(a) * dist}px, ${y + Math.sin(a) * dist + 10}px) scale(.9, 1.3)`, opacity: 0 },
-    ], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => el.remove();
-  }
-});
-
-document.addEventListener("click", (e) => {
-  const b = e.target.closest(".row-btn, .card");
-  if (b) { hidePreview(); openWork(Number(b.dataset.index)); }
-});
-$("#detail-close").addEventListener("click", () => detail.close());
-$("#detail-prev").addEventListener("click", () => openWork((current - 1 + shownWorks.length) % shownWorks.length));
-$("#detail-next").addEventListener("click", () => openWork((current + 1) % shownWorks.length));
-detail.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight") $("#detail-next").click();
-  if (e.key === "ArrowLeft") $("#detail-prev").click();
+$("#modal-prev").addEventListener("click", () => openWork(openIndex - 1));
+$("#modal-next").addEventListener("click", () => openWork(openIndex + 1));
+$("#modal-close").addEventListener("click", () => modal.close());
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+modal.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowLeft") openWork(openIndex - 1);
+  if (e.key === "ArrowRight") openWork(openIndex + 1);
 });
 
 // ============================
-// カーソルとプレビュー
+// ファーストビュー：作品のビジュアルを大きく、ゆっくり切り替える
 // ============================
-const cursor = $("#cursor"), cursorLabel = $("#cursor-label"), preview = $("#preview");
-const mouse = { x: innerWidth / 2, y: innerHeight / 2, active: false };
-const cur = { x: mouse.x, y: mouse.y };
-const pv = { x: 0, y: 0, vx: 0, idx: -1 };
-addEventListener("pointermove", (e) => {
-  mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
-  if (!isTouch) cursor.classList.add("is-on");
-});
-document.addEventListener("pointerleave", () => cursor.classList.remove("is-on"));
-document.addEventListener("pointerover", (e) => {
-  const t = e.target.closest("[data-cursor], a, button");
-  cursor.classList.toggle("is-big", !!t);
-  cursorLabel.textContent = t?.dataset.cursor || "";
-  const row = e.target.closest(".row-btn");
-  if (row && !isTouch) showPreview(Number(row.dataset.index)); else if (!e.target.closest(".row-btn")) hidePreview();
-});
-function showPreview(i) {
-  if (pv.idx !== i) { preview.innerHTML = poster(shownWorks[i], i); pv.idx = i; }
-  preview.classList.add("is-on");
-}
-function hidePreview() { preview.classList.remove("is-on"); }
+const FEATURED = works.map((_, i) => i);   // FVで見せる作品（works の番号）。全部見せる
+const SLIDE_MS = 5500;                     // 1枚を見せる時間（ミリ秒）
+const slidesEl = $("#hero-slides");
+const captionEl = $("#hero-caption");
+const countEl = $("#hero-count");
+const pauseBtn = $("#hero-pause");
+slidesEl.setAttribute("aria-hidden", "true");
+// 縦長の絵柄を切らずに中央へ置き、左右は絵柄の背景色で埋める
+slidesEl.innerHTML = FEATURED.map((wi) => {
+  const w = works[wi];
+  const bg = w.image ? "" : ` style="background:${color((w.palette || [])[1], "#f5f5f5")}"`;
+  const art = w.image ? poster(w, wi) : poster(w, wi).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"');
+  return `<div class="slide"${bg}>${art}</div>`;
+}).join("");
+const slides = [...slidesEl.children];
+const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+let current = 0;
+let timer = null;
+let playing = !motionQuery.matches;   // 「動きを減らす」設定の人には、最初は止めておく
 
-// マウスに引き寄せられるボタン
-$$(".magnetic, .hero-hint, .seg").forEach((el) => {
-  el.addEventListener("pointermove", (e) => {
-    if (isPaused()) return;
-    const r = el.getBoundingClientRect();
-    el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+// 作品名ボタンは1つだけ作り、文字を入れ替える（フォーカスが外れないように）
+captionEl.innerHTML = `<button type="button" class="caption-btn" id="caption-btn"></button><small id="caption-year"></small>`;
+const captionBtn = $("#caption-btn");
+const captionYear = $("#caption-year");
+
+function showSlide(n) {
+  slides[current].classList.remove("is-active");
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add("is-active");
+  const w = works[FEATURED[current]];
+  // 作品名はすぐ切り替え（表示中の作品と、押したときに開く作品を必ずそろえる）
+  captionBtn.textContent = w.title;
+  captionYear.textContent = w.year;
+  captionEl.classList.remove("is-fade");
+  void captionEl.offsetWidth;
+  captionEl.classList.add("is-fade-in");
+  countEl.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+}
+function startSlides() {
+  clearInterval(timer);
+  if (!playing) return;
+  // 詳細を開いている間と、作品名にキーボードで合わせている間は送らない
+  timer = setInterval(() => { if (!modal.open && document.activeElement !== captionBtn) showSlide(current + 1); }, SLIDE_MS);
+}
+function updatePause() {
+  pauseBtn.textContent = playing ? "pause" : "play";
+  pauseBtn.setAttribute("aria-pressed", String(!playing));
+  pauseBtn.setAttribute("aria-label", playing ? "スライドを一時停止" : "スライドを再生");
+  startSlides();
+}
+pauseBtn.addEventListener("click", () => {
+  playing = !playing;
+  if (playing) showSlide(current + 1);   // 再生したらすぐ次へ進める
+  updatePause();
+});
+motionQuery.addEventListener("change", () => { if (motionQuery.matches) playing = false; updatePause(); });
+slides[0].classList.add("is-active");
+showSlide(0);
+updatePause();
+slidesEl.addEventListener("click", () => openWork(FEATURED[current]));
+captionBtn.addEventListener("click", () => openWork(FEATURED[current]));
+
+// ============================
+// 公開作品の一覧
+// ============================
+const INITIAL = 9;                   // 最初に見せる件数。残りは「＋」で表示
+const grid = $("#grid");
+const moreBtn = $("#more");
+grid.innerHTML = works.map((w, i) => `
+  <li data-category="${esc(w.category)}">
+    <button class="card" type="button" data-index="${i}" aria-haspopup="dialog">
+      <span class="card-art" aria-hidden="true">${poster(w, i)}</span>
+      <span class="card-title">${esc(w.title)}</span>
+      <span class="card-year">${esc(w.year)}</span>
+    </button>
+  </li>`).join("");
+const items = [...grid.children];
+// 絞り込みボタンは、作品のカテゴリから自動で作る
+const cats = [...new Set(works.map((w) => w.category))];
+$("#filters").innerHTML = ["all", ...cats].map((c, k) =>
+  `<button class="filter${k === 0 ? " is-active" : ""}" data-filter="${esc(c)}" aria-pressed="${k === 0}">${esc(c.toLowerCase())}</button>`).join("");
+let expanded = false;
+let filter = "all";
+
+function applyGrid() {
+  let shown = 0, matched = 0;
+  items.forEach((li) => {
+    const match = filter === "all" || li.dataset.category === filter;
+    if (match) matched++;
+    const visible = match && (expanded || filter !== "all" || matched <= INITIAL);
+    li.hidden = !visible;
+    if (visible) shown++;
   });
-  el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  moreBtn.hidden = expanded || filter !== "all" || matched <= INITIAL;
+  $("#count").textContent = `${shown}件の作品を表示中`;
+}
+moreBtn.addEventListener("click", () => {
+  expanded = true;
+  applyGrid();
+  items.slice(INITIAL).forEach((li) => li.classList.add("is-in"));
+  items[INITIAL]?.querySelector(".card")?.focus();   // 追加された作品へ移動
 });
-
-// ============================
-// ファーストビュー：粒でできたコピー
-//   文字を見えないキャンバスに描き、色のある点の位置を「目的地」として集める。
-//   粒はバネのように目的地へ戻ろうとし、マウスが近づくと押しのけられる。
-// ============================
-const phrases = ["伝わるかたち", "選ばれる理由", "心が動く仕掛け", "届く言葉"];
-const hero = (() => {
-  const cvs = $("#hero-canvas"), ctx = cvs.getContext("2d");
-  const phraseEl = $("#hero-phrase");
-  let W = 0, H = 0, dpr = 1, p = 0, parts = [], step = 6, running = false, last = 0, timer = 0;
-  let ink = "#141413", accent = "#ff4a1c";
-  const readColors = () => {
-    const cs = getComputedStyle(document.documentElement);
-    ink = cs.getPropertyValue("--ink").trim() || ink;
-    accent = cs.getPropertyValue("--accent").trim() || accent;
-  };
-  function targets(text) {
-    const off = document.createElement("canvas");
-    off.width = W; off.height = H;
-    const o = off.getContext("2d");
-    const chars = [...text].length;
-    const vertical = W < 700;              // スマホでは2行に分けて大きく
-    const lines = vertical && chars > 4 ? [text.slice(0, Math.ceil(chars / 2)), text.slice(Math.ceil(chars / 2))] : [text];
-    const longest = Math.max(...lines.map((l) => [...l].length));
-    const fs = Math.min((W * 0.88) / longest, (H * (vertical ? 0.26 : 0.42)));
-    o.font = `900 ${fs}px "Zen Old Mincho", serif`;
-    o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#000";
-    lines.forEach((l, k) => o.fillText(l, W / 2, H * 0.47 + (k - (lines.length - 1) / 2) * fs * 1.05));
-    step = Math.max(4, Math.round(fs / (isTouch ? 15 : 19)));
-    const data = o.getImageData(0, 0, W, H).data, pts = [];
-    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (data[(y * W + x) * 4 + 3] > 140) pts.push([x, y]);
-    return pts;
-  }
-  function setPhrase(scatter) {
-    const pts = targets(phrases[p]);
-    phraseEl.textContent = phrases[p];
-    // 粒の数を目的地の数に合わせる（足りなければ画面の外から追加）
-    while (parts.length < pts.length) parts.push({ x: Math.random() * W, y: H + Math.random() * 200, vx: 0, vy: 0, tx: 0, ty: 0, hot: Math.random() < 0.09 });
-    parts.length = Math.max(pts.length, 1);
-    pts.sort(() => Math.random() - 0.5).forEach((pt, k) => { parts[k].tx = pt[0]; parts[k].ty = pt[1]; });
-    if (scatter) parts.forEach((q) => { const a = Math.random() * Math.PI * 2, s = 8 + Math.random() * 22; q.vx += Math.cos(a) * s; q.vy += Math.sin(a) * s; });
-    if (isPaused()) { parts.forEach((q) => { q.x = q.tx; q.y = q.ty; }); draw(); }
-  }
-  function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cvs.clientWidth; H = cvs.clientHeight;
-    cvs.width = W * dpr; cvs.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    readColors();
-    setPhrase(false);
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const s = step * 0.62;
-    ctx.fillStyle = ink;
-    for (const q of parts) if (!q.hot) ctx.fillRect(q.x - s / 2, q.y - s / 2, s, s);
-    ctx.fillStyle = accent;
-    for (const q of parts) if (q.hot) ctx.fillRect(q.x - s / 2, q.y - s / 2, s, s);
-  }
-  function tick(now) {
-    if (!running) return;
-    const dt = Math.min(2, (now - last) / 16.7 || 1); last = now;
-    const r = cvs.getBoundingClientRect();
-    const mx = mouse.x - r.left, my = mouse.y - r.top, R = isTouch ? 70 : 110;
-    for (const q of parts) {
-      q.vx += (q.tx - q.x) * 0.055 * dt; q.vy += (q.ty - q.y) * 0.055 * dt;
-      if (mouse.active) {
-        const dx = q.x - mx, dy = q.y - my, d2 = dx * dx + dy * dy;
-        if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = ((R - d) / R) * 5 * dt; q.vx += (dx / d) * f; q.vy += (dy / d) * f; }
-      }
-      q.vx *= 0.8; q.vy *= 0.8; q.x += q.vx * dt; q.y += q.vy * dt;
-    }
-    draw();
-    requestAnimationFrame(tick);
-  }
-  function start() { if (running || isPaused()) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
-  function stop() { running = false; }
-  function next() { p = (p + 1) % phrases.length; setPhrase(!isPaused()); restartTimer(); }
-  function restartTimer() { clearInterval(timer); if (!isPaused()) timer = setInterval(next, 7000); }
-  // 画面に見えている間だけ動かす（電池と処理の節約）
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else stop(); }).observe(cvs);
-  cvs.addEventListener("click", () => { getSelection()?.removeAllRanges(); next(); });
-  cvs.addEventListener("mousedown", (e) => { if (e.detail > 1) e.preventDefault(); });   // ダブルクリックで文字が選択されないように
-  $("#hero-next").addEventListener("click", next);
-  pauseListeners.push((paused) => { if (paused) { stop(); parts.forEach((q) => { q.x = q.tx; q.y = q.ty; }); draw(); clearInterval(timer); } else { start(); restartTimer(); } });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); draw(); });
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
-  return { init() { resize(); restartTimer(); start(); } };
-})();
-
-// ============================
-// スクロールに連動する動き
-// ============================
-// 1) 流れる帯：スクロールの速さに合わせて加速・逆走する
-const marquee = $("#marquee");
-marquee.innerHTML += marquee.innerHTML;   // 途切れないように中身を2回並べる
-let mqX = 0, lastY = scrollY, vel = 0;
-
-// 2) ステートメント：1文字ずつ分けて、読み進めた分だけ濃くする
-const st = $("#statement-text");
-const HL = ["伝えるための道具", "言葉にしてから", "ぶれずに届く"];
-(() => {
-  const text = st.textContent;
-  const hot = new Set();
-  HL.forEach((h) => { const k = text.indexOf(h); if (k >= 0) for (let j = k; j < k + h.length; j++) hot.add(j); });
-  st.setAttribute("aria-label", text);
-  st.innerHTML = [...text].map((c, k) => `<span class="c${hot.has(k) ? " hl" : ""}" aria-hidden="true">${esc(c)}</span>`).join("");
-})();
-const stChars = $$(".c", st);
-
-// 3) つくり方：縦スクロールを横の動きに変換する
-const proc = $("#process"), track = $("#process-track"), procBar = $("#process-bar");
-
-// 4) 連絡先の大きな文字：マウスが近い文字ほど持ち上がる
-const wave = $("#wave");
-wave.innerHTML = [...wave.textContent].map((c) => `<span class="ch" aria-hidden="true">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
-const waveChars = $$(".ch", wave);
-
-function frame() {
-  // カーソルは少し遅れてついてくる
-  cur.x = lerp(cur.x, mouse.x, 0.22); cur.y = lerp(cur.y, mouse.y, 0.22);
-  cursor.style.transform = `translate(${cur.x}px, ${cur.y}px)`;
-  const pvx = lerp(pv.x, mouse.x + 24, 0.14); pv.vx = pvx - pv.x; pv.x = pvx; pv.y = lerp(pv.y, mouse.y - 150, 0.14);
-  preview.style.left = `${pv.x}px`; preview.style.top = `${pv.y}px`;
-  preview.style.rotate = `${clamp(pv.vx * 0.6, -12, 12)}deg`;
-
-  const y = scrollY; vel = lerp(vel, y - lastY, 0.2); lastY = y;
-  if (!isPaused()) {
-    mqX -= 1 + vel * 0.35;
-    const half = marquee.scrollWidth / 2;
-    if (mqX < -half) mqX += half; if (mqX > 0) mqX -= half;
-    marquee.style.transform = `translateX(${mqX}px) skewX(${clamp(-vel * 0.4, -14, 14)}deg)`;
-  }
-
-  // ステートメント
-  const sr = st.getBoundingClientRect();
-  const prog = clamp((innerHeight * 0.85 - sr.top) / (sr.height + innerHeight * 0.35), 0, 1);
-  const n = Math.round(prog * stChars.length);
-  for (let k = 0; k < stChars.length; k++) stChars[k].classList.toggle("on", k < n || isPaused());
-
-  // 横スクロール
-  if (innerWidth > 760) {
-    const pr = proc.getBoundingClientRect();
-    const total = proc.offsetHeight - innerHeight;
-    const pp = clamp(-pr.top / total, 0, 1);
-    const dist = track.scrollWidth - track.clientWidth;
-    track.style.transform = `translateX(${-pp * dist}px)`;
-    procBar.style.transform = `scaleX(${pp})`;
-  }
-
-  // 連絡先の文字
-  if (!isPaused() && !isTouch) {
-    for (const ch of waveChars) {
-      const r = ch.getBoundingClientRect();
-      const d = Math.hypot(mouse.x - (r.left + r.width / 2), mouse.y - (r.top + r.height / 2));
-      const lift = d < 260 ? (1 - d / 260) : 0;
-      ch.style.transform = `translateY(${-lift * 0.25}em) rotate(${lift * -8}deg)`;
-    }
-  }
-  requestAnimationFrame(frame);
-}
-
-// 5) 見出し・文章がふわっと出る
-function setupReveal() {
-  $$(".sec-title .en, .sec-title .ja").forEach((el) => { el.innerHTML = `<span class="rise"><span>${el.innerHTML}</span></span>`; });
-  $$(".sec-head, .note, .about-lead, .timeline li, .skills div, .lock, .contact-foot, .statement .label").forEach((el) => el.classList.add("fade"));
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); e.target.querySelectorAll(".rise").forEach((r) => r.classList.add("is-in")); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".fade").forEach((el) => io.observe(el));
-}
+$("#filters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter");
+  if (!btn) return;
+  filter = btn.dataset.filter;
+  $$(".filter").forEach((b) => {
+    const on = b === btn;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  items.forEach((li) => li.classList.add("is-in"));
+  applyGrid();
+});
+applyGrid();
+grid.addEventListener("click", (e) => {
+  const card = e.target.closest(".card");
+  if (card) openWork(Number(card.dataset.index));
+});
 
 // ============================
 // 実務の実績（ログインした人だけ）
@@ -433,25 +247,29 @@ function setupReveal() {
 
   function show(content) {
     const offset = works.length;
-    const items = content.works.map((w) => {
+    const list = content.works.map((w) => {
       const g = content.groups.find((x) => x.key === w.group);
       return { ...w, category: w.label || w.category, company: g ? g.label : "" };
     });
-    shownWorks = works.concat(items);
+    shownWorks = works.concat(list);
     $("#private-note").textContent = content.note || "";
     let n = 0;
     $("#private-groups").innerHTML = content.groups.map((g) => {
-      const list = items.map((w, i) => ({ w, i })).filter(({ w }) => w.group === g.key);
-      if (!list.length) return "";
+      const rows = list.map((w, i) => ({ w, i })).filter(({ w }) => w.group === g.key);
+      if (!rows.length) return "";
       return `<section class="pgroup" aria-label="${esc(g.label)}">
-        <header class="pgroup-head"><h3>${esc(g.label)}</h3><span class="pgroup-en">${esc(g.en || "")}</span><span class="pgroup-count">( ${list.length} works )</span></header>
+        <header class="pgroup-head"><h3>${esc(g.label)}</h3><span class="pgroup-en">${esc(g.en || "")}</span><span class="pgroup-count">${rows.length} works</span></header>
         ${g.summary ? `<p class="pgroup-summary">${esc(g.summary)}</p>` : ""}
-        <ol class="index">${list.map(({ w, i }) => rowHTML(w, offset + i, n++)).join("")}</ol>
+        <ol class="rows">${rows.map(({ w, i }) => `
+          <li><button class="row-btn" type="button" data-index="${offset + i}" aria-haspopup="dialog">
+            <span class="row-no">${pad(++n)}</span>
+            <span class="row-title">${esc(w.title)}</span>
+            <span class="row-year">${esc(w.year)}</span>
+          </button></li>`).join("")}</ol>
       </section>`;
     }).join("");
     lock.hidden = true;
     area.hidden = false;
-    requestAnimationFrame(() => area.classList.add("is-open"));
   }
 
   async function tryLogin(id, pw, quiet) {
@@ -478,17 +296,20 @@ function setupReveal() {
     if (!area.hidden) msg.textContent = "";
     btn.disabled = false;
   });
-
+  $("#private-groups").addEventListener("click", (e) => {
+    const b = e.target.closest(".row-btn");
+    if (b) openWork(Number(b.dataset.index));
+  });
   $("#logout").addEventListener("click", () => {
     try { sessionStorage.removeItem(KEY); } catch {}
     shownWorks = works.slice();
     $("#private-groups").innerHTML = "";
-    area.hidden = true; area.classList.remove("is-open");
+    area.hidden = true;
     lock.hidden = false;
     form.reset();
     msg.textContent = "ログアウトしました。";
+    $("#login-id").focus();
   });
-
   // 同じタブで再読み込みしたときは、ログイン状態を復元
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
@@ -497,43 +318,41 @@ function setupReveal() {
 })();
 
 // ============================
-// 時計・年
+// スマホのメニュー
 // ============================
-$("#year").textContent = new Date().getFullYear();
-const clockEl = $("#clock");
-const fmt = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-const tickClock = () => { clockEl.textContent = fmt.format(new Date()); };
-tickClock(); setInterval(tickClock, 1000);
+const menuBtn = $("#menu-btn");
+const menu = $("#menu");
+const behindMenu = [$(".logo"), $("#main"), $(".site-footer")];
+function setMenu(open) {
+  const wasOpen = menu.classList.contains("is-open");
+  menu.classList.toggle("is-open", open);
+  behindMenu.forEach((el) => { el.inert = open; });   // 開いている間は背後を操作できなくする
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+  document.body.style.overflow = open ? "hidden" : "";
+  if (!open && wasOpen) menuBtn.focus();                // 閉じたら開閉ボタンへ戻す（開いた後はTabでメニューへ進める）
+}
+menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+menu.addEventListener("click", (e) => {
+  if (!e.target.closest("a") || !menu.classList.contains("is-open")) return;
+  behindMenu.forEach((el) => { el.inert = false; });
+  menu.classList.remove("is-open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "メニューを開く");
+  document.body.style.overflow = "";                    // リンク先へそのまま移動させる
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) setMenu(false); });
+matchMedia("(min-width: 761px)").addEventListener("change", (e) => { if (e.matches && menu.classList.contains("is-open")) setMenu(false); });
 
 // ============================
-// 読み込み画面 → 開始
+// スクロールで静かに表示
 // ============================
-(async () => {
-  const loader = $("#loader"), num = $("#loader-num");
-  const seen = (() => { try { return sessionStorage.getItem("portfolio-intro"); } catch { return null; } })();
-  const fontsReady = Promise.race([document.fonts?.ready || Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]);
-  if (seen || isPaused()) {
-    loader.hidden = true;
-  } else {
-    const t0 = performance.now(), dur = 1500;
-    await new Promise((res) => {
-      const step = (now) => {
-        const k = clamp((now - t0) / dur, 0, 1);
-        num.textContent = String(Math.round((1 - Math.pow(1 - k, 3)) * 100)).padStart(3, "0");
-        if (k < 1) requestAnimationFrame(step); else res();
-      };
-      requestAnimationFrame(step);
-    });
-  }
-  await fontsReady;
-  await document.fonts?.load?.('900 100px "Zen Old Mincho"', phrases.join("")).catch(() => {});
-  hero.init();
-  setupReveal();
-  applyPause();
-  requestAnimationFrame(frame);
-  if (!loader.hidden) {
-    loader.classList.add("is-done");
-    loader.addEventListener("transitionend", () => { loader.hidden = true; }, { once: true });
-    try { sessionStorage.setItem("portfolio-intro", "1"); } catch {}
-  }
-})();
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+}, { rootMargin: "0px 0px -8% 0px" });
+$$(".block .label, .block-body > *, .works-head, .grid > li").forEach((el) => {
+  el.classList.add("rv");
+  io.observe(el);
+});
+
+$("#year").textContent = new Date().getFullYear();

@@ -12,10 +12,11 @@
 - 技術スタック: 素の HTML / CSS / JavaScript（ビルド不要）
 - ファイル: `index.html`（構成）/ `styles.css`（見た目。色は先頭の `:root` で一括管理）/ `script.js`（作品データ `works` 配列と動き）
 - 確認方法: `index.html` をブラウザで開く。Playwright でスクリーンショットを撮って見た目を確認する
-- 作品の追加・変更は `script.js` の `works` 配列を編集する（`image` に画像パス、`glyph` にポスターに描く1文字、`palette` にポスターの色）
-- 画像がない作品は、作品ごとにポスター（SVG）を自動生成して表示する
-- 主な動き: トップの粒でできたコピー（`phrases` 配列で言葉を変更。マウスでくずれ、クリックで組み変わる）
-- 質感: 背景は白い紙。実際に撮影した紙の写真（ambientCG「Paper 001」、CC0。出典は `images/CREDITS.md`）を `tools/make-paper.py` で加工し、`images/paper-white.jpg` を `html` の背景に、凹凸だけの `images/paper.jpg` を `body::before`（overlay）で全面に重ねて黒・朱の面にも紙の質感をのせている。基本色は `:root` の `--paper`。作品ポスターは `index.html` の `#riso` フィルターでリソグラフ風に。クリックでインクが飛ぶ
+- 作品の追加・変更は `script.js` の `works` 配列を編集する（`image` に画像パス、`glyph` に作品を表す1文字、`palette` に色 [メイン, 背景, サブ]）
+- 画像がない作品は、`poster()` が glyph と palette から作品ごとの図柄（SVG）を自動生成して表示する
+- デザイン方針：白背景・黒文字のミニマル（参考：gooddesigncompany.com の雰囲気）。欧文は Libre Caslon Text、和文は Shippori Mincho。装飾より作品を主役にする
+- 構成：ヘッダー（works / archive / about / contact）→ FV（公開作品のスライド。`FEATURED`・`SLIDE_MS` で調整）→ works（3列グリッド。カテゴリの絞り込みは作品データから自動生成、`INITIAL` 件を超えたら「＋」）→ archive（実務の実績・ログイン）→ about → contact
+- `images/` の紙の写真素材と `tools/make-paper.py` は、前のデザインで使っていたもの（現在は未使用）
 - デザインの参考調査は `docs/design-research.md`
 - `works` 配列は**公開作品だけ**（自主制作・個人のサイト）。`url` に公開URLを入れると詳細に「サイトを見る」リンクが出る
 - 会社員・業務委託の実績（広告代理店・マイナビ・アイドマ・ムスビ）は**非公開**。パスワードで暗号化した `private-works.js` に入っていて、サイトの「実務の実績」でIDとパスワードを入れた人だけが読める

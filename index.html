@@ -3,243 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kawakami Tsuyoshi — 言葉が、かたちになる。</title>
-  <meta name="description" content="鹿児島を拠点に、コピーと企画からデザインまでを手がけるグラフィックデザイナー／アートディレクター川上剛志のポートフォリオ">
+  <title>kawakami tsuyoshi — graphic designer / art director</title>
+  <meta name="description" content="鹿児島を拠点に、広告・紙媒体・Web・ロゴの企画とデザインを手がける川上剛志のポートフォリオ">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Shippori+Mincho:wght@400;500;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    // JSが動く環境だけ、登場アニメーション用のクラスをつける
-    document.documentElement.classList.add("js");
-  </script>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
 
-  <!-- 作品ポスター用のフィルター：輪郭を少しゆらし、インクのかすれ（白い抜け）を入れる＝リソグラフ印刷風 -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="riso" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp"/>
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="8" result="grain"/>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.45" result="holes"/>
-        <feComposite in="rough" in2="holes" operator="in"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- 読み込み画面：数字が0→100まで数えて、幕が上がる -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <p class="loader-word">言葉が、<br>かたちになる。</p>
-    <p class="loader-count"><span id="loader-num">000</span><span class="loader-pct">%</span></p>
-  </div>
-
-  <!-- 独自のマウスカーソル（タッチ端末では出さない） -->
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
-
-  <!-- 作品リストで、マウスについてくるプレビュー画像 -->
-  <div class="preview" id="preview" aria-hidden="true"></div>
-
-  <header class="bar">
-    <a class="bar-logo" href="#top" data-cursor="TOP">KAWAKAMI<br>TSUYOSHI</a>
-    <nav class="bar-nav" aria-label="メインメニュー">
-      <a href="#works" data-cursor="GO"><span class="bar-no">01</span>作品</a>
-      <a href="#process" data-cursor="GO"><span class="bar-no">02</span>つくり方</a>
-      <a href="#archive" data-cursor="GO"><span class="bar-no">03</span>実務の実績</a>
-      <a href="#about" data-cursor="GO"><span class="bar-no">04</span>略歴</a>
-      <a href="#contact" data-cursor="GO"><span class="bar-no">05</span>連絡</a>
+  <header class="site-header">
+    <a class="logo" href="#top">kawakami tsuyoshi</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#works">works</a></li>
+        <li><a href="#archive">archive</a></li>
+        <li><a href="#about">about</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
     </nav>
-    <div class="bar-side">
-      <p class="bar-clock"><span>Kagoshima</span> <time id="clock">--:--:--</time></p>
-      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">動きを止める</button>
-    </div>
   </header>
 
   <main id="main">
-    <!-- ===== ファーストビュー：粒でできたコピー ===== -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-top">
-        <p class="label">Graphic Designer / Art Director</p>
-        <p class="label">Copy, Concept &amp; Form — Kagoshima, JP</p>
-      </div>
-      <h1 class="hero-title" id="hero-title">
-        <span class="hero-pre">届く言葉と、</span>
-        <span class="hero-phrase" id="hero-phrase" aria-live="polite">伝わるかたち</span><span class="hero-post">を。</span>
-      </h1>
-      <div class="hero-foot">
-        <p class="hero-lead">川上 剛志（かわかみ つよし）<br>鹿児島を拠点に、広告・紙媒体・Webサイト・ロゴを、<br class="pc">企画とコピーから一緒につくります。</p>
-        <button class="hero-hint" id="hero-next" type="button" data-cursor="CLICK">
-          <span class="hero-hint-dot" aria-hidden="true"></span>クリックで言葉を組み替える
-        </button>
-        <a class="hero-scroll" href="#statement" data-cursor="GO">Scroll<span aria-hidden="true"></span></a>
-      </div>
-    </section>
-
-    <!-- ===== 流れる帯（スクロールの速さで速度が変わる） ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee">
-        <span>Copywriting</span><i>✳</i><span>企画</span><i>✳</i><span>Graphic</span><i>✳</i><span>紙媒体</span><i>✳</i><span>Logo</span><i>✳</i><span>Web Design</span><i>✳</i><span>Direction</span><i>✳</i><span>言葉とかたち</span><i>✳</i>
-      </div>
-    </div>
-
-    <!-- ===== ステートメント：スクロールに合わせて1文字ずつ濃くなる ===== -->
-    <section class="statement" id="statement" aria-label="ステートメント">
-      <p class="label">( Statement )</p>
-      <p class="statement-text" id="statement-text">デザインは、飾りではなく、伝えるための道具だと思っています。誰に、何を、どう感じてほしいのか。まず言葉にしてから、かたちにする。だから紙でもWebでも、ぶれずに届くものがつくれます。</p>
-    </section>
-
-    <!-- ===== 作品（公開） ===== -->
-    <section class="works sec" id="works" aria-labelledby="works-title">
-      <header class="sec-head">
-        <p class="sec-no">01</p>
-        <h2 class="sec-title" id="works-title"><span class="en">Works</span><span class="ja">作品</span></h2>
-        <p class="sec-count" id="works-count"></p>
-      </header>
-      <div class="works-tools">
-        <div class="seg" role="group" aria-label="表示の切り替え">
-          <button type="button" class="seg-btn is-on" data-view="index" aria-pressed="true" data-cursor="LIST">Index</button>
-          <button type="button" class="seg-btn" data-view="grid" aria-pressed="false" data-cursor="GRID">Grid</button>
+    <!-- ファーストビュー：作品のビジュアルを大きく、ゆっくり切り替えて見せる -->
+    <section class="hero" id="top" aria-label="注目の作品">
+      <div class="hero-slides" id="hero-slides"></div>
+      <div class="hero-bar">
+        <p class="hero-caption" id="hero-caption"></p>
+        <div class="hero-ctrl">
+          <span class="hero-count" id="hero-count"></span>
+          <button class="hero-pause" id="hero-pause" type="button" aria-pressed="false">pause</button>
         </div>
-        <button type="button" class="shuffle" id="shuffle" data-cursor="MIX">Shuffle <span aria-hidden="true">⤨</span></button>
-      </div>
-      <ol class="index" id="works-index"></ol>
-      <ul class="cards" id="works-grid" hidden></ul>
-      <p class="note">※ 自主制作・個人で手がけた作品を公開しています。会社員・業務委託での実績は「03 実務の実績」でログインしてご覧いただけます。画像を準備中の作品は、作品ごとに自動生成したポスターを表示しています。</p>
-    </section>
-
-    <!-- ===== つくり方：横スクロール ===== -->
-    <section class="process" id="process" aria-labelledby="process-title">
-      <div class="process-sticky">
-        <header class="sec-head process-head">
-          <p class="sec-no">02</p>
-          <h2 class="sec-title" id="process-title"><span class="en">Process</span><span class="ja">つくり方</span></h2>
-          <div class="process-bar" aria-hidden="true"><span id="process-bar"></span></div>
-        </header>
-        <ol class="process-track" id="process-track">
-          <li class="step">
-            <p class="step-no">01</p>
-            <p class="step-glyph" aria-hidden="true">聴</p>
-            <h3>聴く</h3>
-            <p>まず、相手のことを知るところから。商品やサービスの良さ、届けたい人、言いにくい悩みまで。話を聞きながら、本当の課題を一緒に探します。</p>
-          </li>
-          <li class="step">
-            <p class="step-no">02</p>
-            <p class="step-glyph" aria-hidden="true">言</p>
-            <h3>言葉にする</h3>
-            <p>見た目を考える前に、伝えたいことを一行の言葉にします。キャッチコピーや構成案として残すので、関わる人全員が同じ方向を向けます。</p>
-          </li>
-          <li class="step">
-            <p class="step-no">03</p>
-            <p class="step-glyph" aria-hidden="true">形</p>
-            <h3>かたちにする</h3>
-            <p>言葉を軸に、レイアウト・色・書体・写真を組み立てます。紙・Web・ロゴなど媒体が変わっても、芯がぶれないデザインに。</p>
-          </li>
-          <li class="step">
-            <p class="step-no">04</p>
-            <p class="step-glyph" aria-hidden="true">届</p>
-            <h3>届ける</h3>
-            <p>印刷や公開までの進行も担当します。出したあとの反応を見て、言葉やデザインを磨き直すところまで、伴走します。</p>
-          </li>
-        </ol>
       </div>
     </section>
 
-    <!-- ===== 実務の実績：ログインした人だけ（データは private-works.js に暗号化） ===== -->
-    <section class="archive sec" id="archive" aria-labelledby="archive-title">
-      <header class="sec-head">
-        <p class="sec-no">03</p>
-        <h2 class="sec-title" id="archive-title"><span class="en">Archive</span><span class="ja">実務の実績</span></h2>
-        <p class="sec-count">Members only</p>
-      </header>
-      <div class="lock" id="lock">
-        <div class="lock-copy">
-          <p class="lock-mark" aria-hidden="true"><span class="lock-shackle"></span><span class="lock-body"></span></p>
+    <!-- 公開作品：データは script.js の works 配列で管理 -->
+    <section class="works" id="works" aria-labelledby="works-title">
+      <div class="works-head">
+        <h2 class="label" id="works-title">works</h2>
+        <div class="filters" id="filters" role="group" aria-label="カテゴリで絞り込み"></div>
+      </div>
+      <p class="sr-only" id="count" role="status"></p>
+      <ul class="grid" id="grid"></ul>
+      <button class="more" id="more" type="button" aria-label="作品をもっと見る" hidden><span aria-hidden="true"></span></button>
+      <p class="works-note">※ 自主制作・個人で手がけた作品を公開しています。会社員・業務委託での実績は「archive」でログインしてご覧いただけます。画像を準備中の作品は、作品ごとに描いたイメージを表示しています。</p>
+    </section>
+
+    <!-- 実務の実績：ログインした人だけ（データは private-works.js に暗号化） -->
+    <section class="block" id="archive" aria-labelledby="archive-title">
+      <h2 class="label" id="archive-title">archive</h2>
+      <div class="block-body">
+        <div class="lock" id="lock">
           <p class="lock-lead">広告代理店・マイナビ・アイドマ・ムスビでの制作実績は、守秘のためログインした方にだけ公開しています。</p>
           <p class="lock-sub">ご覧になりたい方は、お伝えしたIDとパスワードを入力してください。データは暗号化されていて、正しいIDとパスワードがないと読めません。</p>
+          <form class="login" id="login" method="post" autocomplete="on"><!-- JSが止まってもIDとパスワードがURLに載らないよう post にする -->
+            <label><span>id</span><input type="text" id="login-id" name="username" autocomplete="username" required></label>
+            <label><span>password</span><input type="password" id="login-pw" name="password" autocomplete="current-password" required></label>
+            <button type="submit" class="login-btn" id="login-btn">unlock</button>
+            <p class="login-msg" id="login-msg" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <form class="login" id="login" autocomplete="on">
-          <label>ID<input type="text" id="login-id" name="username" autocomplete="username" required></label>
-          <label>Password<input type="password" id="login-pw" name="password" autocomplete="current-password" required></label>
-          <button type="submit" class="login-btn magnetic" id="login-btn" data-cursor="OPEN">Unlock <span aria-hidden="true">→</span></button>
-          <p class="login-msg" id="login-msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-      <div class="private" id="private" hidden>
-        <div class="private-bar">
-          <p class="private-note" id="private-note"></p>
-          <button type="button" class="logout" id="logout" data-cursor="LOCK">ログアウト</button>
-        </div>
-        <div id="private-groups"></div>
-      </div>
-    </section>
-
-    <!-- ===== 略歴 ===== -->
-    <section class="about sec" id="about" aria-labelledby="about-title">
-      <header class="sec-head">
-        <p class="sec-no">04</p>
-        <h2 class="sec-title" id="about-title"><span class="en">About</span><span class="ja">わたしについて</span></h2>
-      </header>
-      <div class="about-grid">
-        <p class="about-vertical">言葉と、<br>かたちの、<br>あいだに立つ。</p>
-        <div class="about-body">
-          <p class="about-lead">
-            鹿児島を拠点に活動するグラフィックデザイナー／アートディレクターです。
-            広告代理店とマイナビで、求人誌、新聞広告、ポスター、Web、テレビ・ラジオCMの企画制作に携わってきました。
-            現在はフリーランスとして、アイドマ・ムスビなどの制作に参加しながら、紙の販促物からWebサイト、ランディングページ、採用広告まで制作しています。
-            自主制作では、HSVCJ関連のサイトや、業種別テンプレート集「てんぷれや しごと棚」（制作中）など、AIも活用しながら取り組んでいます。
-          </p>
-          <ol class="timeline">
-            <li><span class="tl-when">Student</span><span class="tl-what">グラフィック個展を開催。デザインで発信することの責任を意識する</span></li>
-            <li><span class="tl-when">Agency</span><span class="tl-what">広告代理店（グループ会社）でデザイナー → アートディレクター → バイスマネージャー。最大7人のチームを指導・育成。チームで広告賞を受賞</span></li>
-            <li><span class="tl-when">Mynavi</span><span class="tl-what">求人誌をはじめとする紙媒体の誌面・広告を制作</span></li>
-            <li><span class="tl-when">Now</span><span class="tl-what">フリーランス。アイドマ・ムスビなどの制作に参加しつつ、自主制作のサイトやテンプレートを展開中</span></li>
-          </ol>
-          <dl class="skills">
-            <div><dt>Services</dt><dd>広告・販促物 / パンフレット・冊子 / ロゴ / Webサイト・LPの構成とデザイン / コピー・企画書 / 制作進行</dd></div>
-            <div><dt>Tools</dt><dd>Illustrator / Photoshop / InDesign / Figma / WordPress / STUDIO / Shopify / BASE / Keynote / Canva</dd></div>
-            <div><dt>AI</dt><dd>ChatGPT・Claude・画像生成を、企画の検討や試作、Webサイトの実装に活用</dd></div>
-          </dl>
+        <div class="private" id="private" hidden>
+          <div class="private-bar">
+            <p class="private-note" id="private-note"></p>
+            <button type="button" class="logout" id="logout">log out</button>
+          </div>
+          <div id="private-groups"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 連絡先 ===== -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <p class="label">( 05 — Contact )</p>
-      <h2 class="contact-big" id="contact-title" aria-label="Let's talk.">
-        <span class="wave" id="wave">Let's talk.</span>
-      </h2>
-      <div class="contact-foot">
-        <p>お仕事のご相談、お気軽にどうぞ。<br>お問い合わせ窓口は準備中です。</p>
-        <p class="contact-soon">Coming soon<span class="dot" aria-hidden="true"></span></p>
+    <!-- 自己紹介 -->
+    <section class="block" id="about" aria-labelledby="about-title">
+      <h2 class="label" id="about-title">about</h2>
+      <div class="block-body">
+        <p class="statement">言葉と、かたちの、<br>あいだに立つ。</p>
+        <p class="about-name">川上 剛志<span>Kawakami Tsuyoshi</span></p>
+        <p class="about-lead">
+          鹿児島を拠点に活動するグラフィックデザイナー／アートディレクターです。
+          広告代理店とマイナビで、求人誌、新聞広告、ポスター、Web、テレビ・ラジオCMの企画制作に携わってきました。
+          現在はフリーランスとして、アイドマ・ムスビなどの制作に参加しながら、紙の販促物からWebサイト、ランディングページ、採用広告まで制作しています。
+          自主制作では、HSVCJ関連のサイトや、業種別テンプレート集「てんぷれや しごと棚」（制作中）など、AIも活用しながら取り組んでいます。
+        </p>
+
+        <h3 class="sub-label">process</h3>
+        <ol class="process">
+          <li><span class="p-no">01</span><span class="p-name">聴く</span><span class="p-text">まず、相手のことを知るところから。商品やサービスの良さ、届けたい人、言いにくい悩みまで。話を聞きながら、本当の課題を一緒に探します。</span></li>
+          <li><span class="p-no">02</span><span class="p-name">言葉にする</span><span class="p-text">見た目を考える前に、伝えたいことを一行の言葉にします。キャッチコピーや構成案として残すので、関わる人全員が同じ方向を向けます。</span></li>
+          <li><span class="p-no">03</span><span class="p-name">かたちにする</span><span class="p-text">言葉を軸に、レイアウト・色・書体・写真を組み立てます。紙・Web・ロゴなど媒体が変わっても、芯がぶれないデザインに。</span></li>
+          <li><span class="p-no">04</span><span class="p-name">届ける</span><span class="p-text">印刷や公開までの進行も担当します。出したあとの反応を見て、言葉やデザインを磨き直すところまで、伴走します。</span></li>
+        </ol>
+
+        <h3 class="sub-label">career</h3>
+        <dl class="skills">
+          <div><dt>student</dt><dd>グラフィック個展を開催。デザインで発信することの責任を意識する</dd></div>
+          <div><dt>agency</dt><dd>広告代理店（グループ会社）でデザイナー → アートディレクター → バイスマネージャー。最大7人のチームを指導・育成</dd></div>
+          <div><dt>mynavi</dt><dd>求人誌をはじめとする紙媒体の誌面・広告を制作</dd></div>
+          <div><dt>now</dt><dd>フリーランス。アイドマ・ムスビなどの制作に参加しつつ、自主制作のサイトやテンプレートを展開中</dd></div>
+        </dl>
+
+        <h3 class="sub-label">skills</h3>
+        <dl class="skills">
+          <div><dt>services</dt><dd>広告・販促物 / パンフレット・冊子 / ロゴ / Webサイト・LPの構成とデザイン / コピー・企画書 / 制作進行</dd></div>
+          <div><dt>tools</dt><dd>Illustrator / Photoshop / InDesign / Figma / WordPress / STUDIO / Shopify / BASE / Keynote / Canva</dd></div>
+          <div><dt>ai</dt><dd>ChatGPT・Claude・画像生成を、企画の検討や試作、Webサイトの実装に活用</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 連絡先 -->
+    <section class="block" id="contact" aria-labelledby="contact-title">
+      <h2 class="label" id="contact-title">contact</h2>
+      <div class="block-body">
+        <p class="contact-lead">お仕事のご相談、お気軽にどうぞ。</p>
+        <p class="contact-big">coming soon</p>
+        <p class="contact-note">お問い合わせ窓口は準備中です。</p>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <p>© <span id="year"></span> KAWAKAMI TSUYOSHI</p>
-    <a href="#top" data-cursor="TOP">Back to top ↑</a>
+  <footer class="site-footer">
+    <a href="#top" class="footer-logo">kawakami tsuyoshi</a>
+    <p>Copyright &copy; <span id="year"></span> kawakami tsuyoshi</p>
   </footer>
 
-  <!-- 作品の詳細（全画面） -->
-  <dialog class="detail" id="detail" aria-labelledby="detail-title">
-    <button class="detail-close" id="detail-close" type="button" aria-label="閉じる" data-cursor="CLOSE">Close ×</button>
-    <div class="detail-art" id="detail-art"></div>
-    <div class="detail-text">
-      <p class="detail-meta" id="detail-meta"></p>
-      <h3 class="detail-title" id="detail-title"></h3>
-      <p class="detail-desc" id="detail-desc"></p>
-      <dl class="detail-info">
-        <div><dt>担当</dt><dd id="detail-role"></dd></div>
-        <div><dt>ポイント</dt><dd id="detail-point"></dd></div>
+  <!-- 作品の詳細 -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="閉じる"><span aria-hidden="true"></span></button>
+    <div class="modal-art" id="modal-art"></div>
+    <div class="modal-text">
+      <h3 id="modal-title"></h3>
+      <p class="modal-year" id="modal-meta"></p>
+      <p class="modal-desc" id="modal-desc"></p>
+      <dl class="modal-info">
+        <div><dt>担当</dt><dd id="modal-role"></dd></div>
+        <div><dt>ポイント</dt><dd id="modal-point"></dd></div>
       </dl>
-      <a class="detail-link" id="detail-link" href="#" target="_blank" rel="noopener" hidden data-cursor="OPEN">サイトを見る <span aria-hidden="true">↗</span></a>
-      <div class="detail-nav">
-        <button type="button" id="detail-prev" data-cursor="PREV">← Prev</button>
-        <button type="button" id="detail-next" data-cursor="NEXT">Next →</button>
+      <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener" hidden>サイトを見る ↗</a>
+      <div class="modal-nav">
+        <button type="button" id="modal-prev">← prev</button>
+        <button type="button" id="modal-next">next →</button>
       </div>
     </div>
   </dialog>
