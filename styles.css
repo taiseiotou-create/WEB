@@ -277,3 +277,12 @@ button { font: inherit; color: inherit; }
 .modal-nav { display: flex; justify-content: space-between; margin-top: 32px; }
 .modal-nav button { background: none; border: 0; padding: 6px 0; cursor: pointer; font-size: 0.85rem; letter-spacing: 0.12em; color: var(--muted); }
 .modal-nav button:hover { color: var(--ink); }
+
+/* ============ 詳細：補足の一文と、画像の一覧 ============ */
+.modal-credit[hidden] { display: none; }
+.modal-credit { margin: 18px 0 0; font-family: var(--mincho); font-size: 0.8rem; color: var(--muted); }
+.modal-gallery { display: grid; gap: clamp(28px, 4vw, 48px); margin-top: 40px; }
+.modal-gallery:empty { display: none; }
+.modal-gallery figure { margin: 0; }
+.modal-gallery img { display: block; width: 100%; height: auto; background: var(--card); }
+.modal-gallery figcaption { margin-top: 10px; font-family: var(--mincho); font-size: 0.8rem; color: var(--muted); }

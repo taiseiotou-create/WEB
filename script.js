@@ -6,8 +6,25 @@
 //   glyph:   ポスターに大きく描く1文字（省略するとタイトルの1文字目）
 //   url:     作品サイトのURL。あれば詳細に「サイトを見る」リンクが出る
 //   palette: ポスターの色 [メイン, 背景, サブ]
+//   gallery: 詳細に並べる画像 [{ src: "images/…", caption: "説明" }, …]。上から順に表示
+//   credit:  詳細に添える一文（例: 「自主企画（架空ブランド）／協力：◯◯」）
+//   draft:   true にすると下書き。アドレスの末尾に ?draft を付けたときだけ表示される
 // ============================
 const works = [
+  { title: "sotto（そっと）", glyph: "布", category: "Branding", year: "2026 — 制作中", draft: true,
+    image: "images/sotto/01-cover.jpg",
+    desc: "鹿児島の竹からうまれた、こすれにくい布もののブランド。HS（化膿性汗腺炎）の当事者が毎日気にしている「肌への摩擦」に寄り添い、縫い目を外に出し、肌にあたるタグを無くした肌着とタオルを、誰にでもやさしい日用品として届ける企画です。名前とコピーから考え、ロゴ、タグ、パッケージ、ポスター、Webサイトまでを一貫して設計しました。",
+    role: "企画、ネーミング、コピー、ロゴ、パッケージ、ポスター、Webサイトのデザイン（AIと協働）",
+    point: "「病気の人のための商品」ではなく「誰にでもやさしい布もの」として伝え、背景にHSVCJとの協働の物語を置いたこと",
+    credit: "自主企画（架空のブランド）です。商品・価格は実在しません。協力：HSVCJ",
+    gallery: [
+      { src: "images/sotto/02-logo.jpg", caption: "ロゴタイプ。「tt」の2本の横線を、1枚の布がふわりとかかった曲線に" },
+      { src: "images/sotto/03-color-type.jpg", caption: "色と書体。布の生成り、HSVCJの青とつながる藍、鹿児島の竹の若葉" },
+      { src: "images/sotto/04-package.jpg", caption: "タオルの帯、肌着の箱、商品タグ" },
+      { src: "images/sotto/05-poster.jpg", caption: "店頭ポスター（B2・3枚連作）" },
+      { src: "images/sotto/06-lp.jpg", caption: "Webサイト（パソコン・スマホ）" },
+    ],
+    palette: ["#2B4C7E", "#F4F0E6", "#A9C29A"] },
   { title: "HSVCJ関連サイト「HSと暮らす」", glyph: "波", category: "Web", year: "2026",
     url: "",  // ← 公開URLが決まったらここに入れる（例: "https://example.com/"）
     desc: "「ひとりから、つながりへ」をテーマにしたWebページ。ひとりで抱えていた人が、声に出すことで波紋のようにつながり、「今日はどう？」「わかるよ」「話してくれて、ありがとう」という言葉に背中を押されて一歩ずつ進んでいく様子を、やわらかなイラストとアニメーションで描きました。オープニング映像版も制作しています。",
@@ -36,6 +53,11 @@ const works = [
     point: "形の抽象化と、見る人に委ねる表現",
     palette: ["#c43d3d", "#efe6d2", "#1b1a17"] },
 ];
+
+// 下書き（draft: true）は、アドレスの末尾に ?draft を付けたときだけ見せる
+if (!new URLSearchParams(location.search).has("draft")) {
+  for (let i = works.length - 1; i >= 0; i--) if (works[i].draft) works.splice(i, 1);
+}
 
 // ============================
 // 共通の道具
@@ -84,6 +106,13 @@ function openWork(i) {
   $("#modal-desc").textContent = w.desc || "";
   $("#modal-role").textContent = w.role || "—";
   $("#modal-point").textContent = w.point || "—";
+  const credit = $("#modal-credit");
+  credit.textContent = w.credit || "";
+  credit.hidden = !w.credit;
+  // 画像は images/ フォルダの中のものだけを表示する
+  $("#modal-gallery").innerHTML = (w.gallery || [])
+    .filter((g) => /^images\/[\w\-./]+$/.test(g.src || "") && !g.src.includes(".."))
+    .map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption || "")}" loading="lazy" width="1600" height="1000">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("");
   const link = $("#modal-link");
   const url = /^https?:\/\//.test(w.url || "") ? w.url : "";   // http(s) のURLだけリンクにする
   link.hidden = !url;

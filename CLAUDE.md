@@ -14,6 +14,8 @@
 - 確認方法: `index.html` をブラウザで開く。Playwright でスクリーンショットを撮って見た目を確認する
 - 作品の追加・変更は `script.js` の `works` 配列を編集する（`image` に画像パス、`glyph` に作品を表す1文字、`palette` に色 [メイン, 背景, サブ]）
 - 画像がない作品は、`poster()` が glyph と palette から作品ごとの図柄（SVG）を自動生成して表示する
+- 1つの作品に複数の画像を載せるときは `gallery: [{ src: "images/…", caption: "説明" }]` を足す（詳細画面に上から順に並ぶ）。`credit` は詳細に添える一文
+- `draft: true` の作品は下書き。アドレスの末尾に `?draft` を付けたときだけ表示される（ただしデータ自体は公開ファイルに含まれるので、見られて困るものは入れない）
 - デザイン方針：白背景・黒文字のミニマル（参考：gooddesigncompany.com の雰囲気）。欧文は Libre Caslon Text、和文は Shippori Mincho。装飾より作品を主役にする
 - 構成：ヘッダー（works / archive / about / contact）→ FV（公開作品のスライド。`FEATURED`・`SLIDE_MS` で調整）→ works（3列グリッド。カテゴリの絞り込みは作品データから自動生成、`INITIAL` 件を超えたら「＋」）→ archive（実務の実績・ログイン）→ about → contact
 - `images/` の紙の写真素材と `tools/make-paper.py` は、前のデザインで使っていたもの（現在は未使用）
