@@ -18,9 +18,9 @@ const works = [
     point: "「病気の人のための商品」ではなく「誰にでもやさしい布もの」として伝え、背景にHSVCJとの協働の物語を置いたこと",
     credit: "自主企画（架空のブランド）です。商品・価格は実在しません。協力：HSVCJ",
     gallery: [
-      { src: "images/sotto/02-logo.jpg", caption: "ロゴタイプ。「tt」の2本の横線を、1枚の布がふわりとかかった曲線に" },
-      { src: "images/sotto/03-color-type.jpg", caption: "色と書体。布の生成り、HSVCJの青とつながる藍、鹿児島の竹の若葉" },
-      { src: "images/sotto/04-package.jpg", caption: "タオルの帯、肌着の箱、商品タグ" },
+      { src: "images/sotto/02-logo.jpg", caption: "ロゴタイプ。「tt」の2本の横線を、1枚の布がふわりとかかった形に。小さな場所には竹の葉のマーク" },
+      { src: "images/sotto/03-color-type.jpg", caption: "色と書体。布の生成り、HSVCJの青とつながる藍、鹿児島の竹の緑" },
+      { src: "images/sotto/04-package.jpg", caption: "タオルの帯、肌着の箱、商品タグ（表・裏）" },
       { src: "images/sotto/05-poster.jpg", caption: "店頭ポスター（B2・3枚連作）" },
       { src: "images/sotto/06-lp.jpg", caption: "Webサイト（パソコン・スマホ）" },
     ],
