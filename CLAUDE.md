@@ -16,6 +16,7 @@
 - 画像がない作品は、`poster()` が glyph と palette から作品ごとの図柄（SVG）を自動生成して表示する
 - 1つの作品に複数の画像を載せるときは `gallery: [{ src: "images/…", caption: "説明" }]` を足す（詳細画面に上から順に並ぶ）。`credit` は詳細に添える一文
 - `draft: true` の作品は下書き。アドレスの末尾に `?draft` を付けたときだけ表示される（ただしデータ自体は公開ファイルに含まれるので、見られて困るものは入れない）
+- 自主企画「sotto」の正式なロゴ・マークのデータ（SVG）は `brand/sotto/`。川上さんが Illustrator で確定した形なので、形・比率は変えない（マークは藍 #2B4C7E の1色、文字は墨 #45423C）
 - デザイン方針：白背景・黒文字のミニマル（参考：gooddesigncompany.com の雰囲気）。欧文は Libre Caslon Text、和文は Shippori Mincho。装飾より作品を主役にする
 - 構成：ヘッダー（works / archive / about / contact）→ FV（公開作品のスライド。`FEATURED`・`SLIDE_MS` で調整）→ works（3列グリッド。カテゴリの絞り込みは作品データから自動生成、`INITIAL` 件を超えたら「＋」）→ archive（実務の実績・ログイン）→ about → contact
 - `images/` の紙の写真素材と `tools/make-paper.py` は、前のデザインで使っていたもの（現在は未使用）
