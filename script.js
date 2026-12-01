@@ -12,16 +12,18 @@
 // ============================
 const works = [
   { title: "sotto（そっと）", glyph: "布", category: "Branding", year: "2026 — 制作中", draft: true,
-    image: "images/sotto/01-cover.jpg",
+    image: "images/sotto/cover.jpg",
     desc: "鹿児島の竹からうまれた、こすれにくい布もののブランド。HS（化膿性汗腺炎）の当事者が毎日気にしている「肌への摩擦」に寄り添い、縫い目を外に出し、肌にあたるタグを無くした肌着とタオルを、誰にでもやさしい日用品として届ける企画です。名前とコピーから考え、ロゴ、タグ、パッケージ、ポスター、Webサイトまでを一貫して設計しました。",
     role: "企画、ネーミング、コピー、ロゴ、パッケージ、ポスター、Webサイトのデザイン（AIと協働）",
     point: "「病気の人のための商品」ではなく「誰にでもやさしい布もの」として伝え、背景にHSVCJとの協働の物語を置いたこと",
-    credit: "自主企画（架空のブランド）です。商品・価格は実在しません。写真はAIで生成したイメージ、竹の絵はAIで描いた絵をもとにベクター化したものです。協力：HSVCJ",
+    credit: "自主企画（架空のブランド）です。商品・価格は実在しません。商品や刺繍の写真は、デザインをもとにAIで生成したイメージです。竹の絵はAIで描いた絵をもとにベクター化しました。協力：HSVCJ",
     gallery: [
+      { src: "images/sotto/01-cover.jpg", caption: "ロゴとコピー「こすれない、という やさしさ。」" },
       { src: "images/sotto/02-logo.jpg", caption: "ロゴタイプ。「tt」の2本の横線を、1枚の布がふわりとかかった形に。小さな場所には竹の葉のマーク" },
+      { src: "images/sotto/07-embroidery.jpg", caption: "タオルのワンポイント刺繍と、織りネーム" },
+      { src: "images/sotto/04-package.jpg", caption: "タオルの帯、肌着の箱、商品タグ、ギフトセット" },
       { src: "images/sotto/03-color-type.jpg", caption: "色と書体。布の生成り、HSVCJの青とつながる藍、鹿児島の竹の緑" },
-      { src: "images/sotto/04-package.jpg", caption: "タオルの帯、肌着の箱、商品タグ（表・裏）" },
-      { src: "images/sotto/05-poster.jpg", caption: "店頭ポスター（B2・3枚連作）。3枚目は竹の一枝が主役" },
+      { src: "images/sotto/05-poster.jpg", caption: "店頭ポスター（B2・3枚連作）" },
       { src: "images/sotto/06-lp.jpg", caption: "Webサイト（パソコン・スマホ）" },
     ],
     palette: ["#2B4C7E", "#F4F0E6", "#A9C29A"] },
