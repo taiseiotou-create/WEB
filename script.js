@@ -106,7 +106,7 @@ const works = [
       { src: "images/duck/sticker-art.webp", title: "ホログラムシール", tag: "2026  goods", caption: "「あとでやる、アヒルさん」。洗濯物を横に、ソファでスマホを見る姿。光るホログラムの地に、太い線と赤い題字" },
       { src: "images/duck/sticker-stack.webp", title: "ホログラムシール（重ね）", tag: "2026  goods", caption: "角度で青緑や紫にきらめく地と、白いふち" },
       { src: "images/duck/sticker-close.webp", title: "ホログラムシール（実物）", tag: "2026  goods", caption: "刷り上がった実物の写真" },
-      { src: "images/duck/calendar-pages.webp", title: "2027年 卓上カレンダー", tag: "2026  goods", caption: "「日本を旅するアヒルさんたちを探してね」。各地の風景のにぎわいの中に、アヒルさんたちが隠れている探し絵のカレンダー。鹿児島の桜島から、偕楽園、宮島、那覇、青森ねぶた、松本城、道頓堀、道後温泉へ" },
+      { src: "images/duck/calendar-pages.webp", title: "2027年 卓上カレンダー", tag: "2026  goods", caption: "「日本を旅するアヒルさんたちを探してね」。各地の風景のにぎわいの中に、アヒルさんたちが隠れている探し絵のカレンダー。1月の鹿児島・桜島から、小樽、偕楽園、祇園、宮島、浅草、那覇、青森ねぶた、金沢、松本城、道頓堀、12月の道後温泉まで、12か月で日本を旅する" },
       { src: "images/duck/calendar-cover.webp", title: "カレンダー（表紙）", tag: "2026  goods", caption: "紺の地に、白い線だけで描いた旅じたくの3羽" },
       { src: "images/duck/calendar-month.webp", title: "カレンダー（1月・8月）", tag: "2026  goods", caption: "1月は鹿児島のウォーターフロントパークと桜島、8月は青森ねぶた祭。絵の下に当月、右に翌月と翌々月。皮膚に関する記念日は、日付に印をつけて下に書き添えた" },
       { src: "images/duck/calendar-art.webp", title: "カレンダーの絵（10月・松本城）", tag: "2026  illustration", caption: "紅葉の人混みの中に、色ちがいのアヒルさんたちがまぎれている" },
