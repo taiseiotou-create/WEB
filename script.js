@@ -6,7 +6,8 @@
 //   glyph:   ポスターに大きく描く1文字（省略するとタイトルの1文字目）
 //   url:     作品サイトのURL。あれば詳細に「サイトを見る」リンクが出る
 //   palette: ポスターの色 [メイン, 背景, サブ]
-//   gallery: 詳細に並べる画像 [{ src: "images/…", caption: "説明" }, …]。上から順に表示
+//   gallery: 詳細に並べる制作物 [{ src: "images/…", title: "題", tag: "分類", caption: "説明", thumb: "カード用の画像（省略可）" }, …]
+//            3列のカードで並び、押すと大きく表示される
 //   credit:  詳細に添える一文（例: 「自主企画（架空ブランド）／協力：◯◯」）
 //   draft:   true にすると下書き。アドレスの末尾に ?draft を付けたときだけ表示される
 // ============================
@@ -15,17 +16,18 @@ const works = [
     image: "images/sotto/cover.jpg",
     desc: "鹿児島の竹からうまれた、こすれにくい布もののブランド。HS（化膿性汗腺炎）の当事者が毎日気にしている「肌への摩擦」に寄り添い、縫い目を外に出し、肌にあたるタグを無くした肌着とタオルを、誰にでもやさしい日用品として届ける企画です。名前とコピーから考え、ロゴとマーク、タオルのタグ、パッケージ、ポスター、Webサイトまでを一貫して設計しました。",
     role: "企画、ネーミング、コピー、ロゴ・マーク、タグの仕様、パッケージ、ポスター、Webサイトのデザイン（AIと協働）",
-    point: "「病気の人のための商品」ではなく「誰にでもやさしい布もの」として伝えたこと。肌にあたるタグをやめ、ロゴを刺繍したテープをヘムに縫い込んで、タオル掛けにもなるループにしたこと",
+    point: "「病気の人のための商品」ではなく「誰にでもやさしい布もの」として伝えたこと。パッケージにマークの形の窓をあけ、タオルそのものがマークになり、買う前に手ざわりを確かめられるようにしたこと",
     credit: "自主企画（架空のブランド）です。商品・価格は実在しません。商品の写真は、デザインをもとにAIで生成したイメージです。協力：HSVCJ",
     gallery: [
-      { src: "images/sotto/01-cover.jpg", caption: "ロゴとコピー「こすれない、という やさしさ。」" },
-      { src: "images/sotto/02-logo.jpg", caption: "ロゴ。角のない細い線の文字と、半月を3枚重ねたマーク" },
-      { src: "images/sotto/03-meaning.jpg", caption: "マークの意味。半月は竹の葉であり、折れた一枚の布。3枚で「竹・布・肌」、三つ折りのタオルの姿" },
-      { src: "images/sotto/04-tape.jpg", caption: "ロゴを刺繍した白いテープを、ヘムと一緒に縫い込んだループ。肌にあたらず、タオル掛けにもなる" },
-      { src: "images/sotto/05-package.jpg", caption: "タオルの帯と、贈りものの箱。タオルは生成り・若葉・藍の3色" },
-      { src: "images/sotto/06-color-type.jpg", caption: "色と書体。HSVCJの青とつながる藍、布の生成り、鹿児島の竹の若葉" },
-      { src: "images/sotto/07-poster.jpg", caption: "店頭ポスター（B2・3枚連作）" },
-      { src: "images/sotto/08-lp.jpg", caption: "Webサイト（パソコン・スマホ）" },
+      { src: "images/sotto/logo.jpg", title: "ロゴ", tag: "2026  CI/VI", caption: "角のない細い線の文字と、半月を3枚重ねたマーク。横組み・縦組み・藍の地の3通り" },
+      { src: "images/sotto/mark.jpg", title: "マーク「たたむ」", tag: "2026  CI/VI", caption: "半月は竹の葉であり、折れた一枚の布。3枚で「竹・布・肌」、三つ折りにたたんだタオルの姿になる" },
+      { src: "images/sotto/tape.jpg", thumb: "images/sotto/photo-tape.jpg", title: "テープループのタグ", tag: "2026  product", caption: "肌にあたるタグをやめ、ロゴを刺繍した白いテープをヘムと一緒に縫い込んだ。輪になっていて、タオル掛けにもなる" },
+      { src: "images/sotto/photo-sleeve.jpg", title: "窓のある帯", tag: "2026  package", caption: "帯にマークの形の穴をあけた。印刷ではなく、タオルそのものがマークになる。同じ帯で、生成り・若葉・藍の3色" },
+      { src: "images/sotto/photo-touch.jpg", title: "ふれて確かめる窓", tag: "2026  package", caption: "窓から指を入れて、手ざわりを確かめられる。「こすれない」を、買う前に肌で知ってもらうための仕掛け" },
+      { src: "images/sotto/photo-box.jpg", title: "贈りものの箱", tag: "2026  package", caption: "ふたの3つの窓から、若葉・生成り・藍のタオルが1枚ずつのぞく。「竹・布・肌」が、開ける前から伝わる" },
+      { src: "images/sotto/color-type.jpg", thumb: "images/sotto/color-type-thumb.jpg", title: "色と書体", tag: "2026  CI/VI", caption: "HSVCJの青とつながる藍、布の生成り、鹿児島の竹の若葉" },
+      { src: "images/sotto/poster.jpg", title: "店頭ポスター", tag: "2026  communication", caption: "B2・3枚連作。半月とマークだけで組んだ" },
+      { src: "images/sotto/website.jpg", title: "Webサイト", tag: "2026  web", caption: "パソコンとスマホの画面" },
     ],
     palette: ["#2B4C7E", "#F4F0E6", "#A9C29A"] },
   { title: "HSVCJ関連サイト「HSと暮らす」", glyph: "波", category: "Web", year: "2026",
@@ -95,11 +97,16 @@ function poster(work, i) {
 }
 
 // ============================
-// 作品の詳細（前後の作品へも移動できる）
+// 作品の詳細（全画面のページとして開く）
+//   大きな写真 → 作品名と説明 → 制作物のカード → worksに戻る → other works
 // ============================
-let shownWorks = works.slice();   // 詳細で前後に移動する一覧（ログイン後は非公開作品も足す）
+let shownWorks = works.slice();   // 詳細で見られる作品の一覧（ログイン後は非公開作品も足す）
 const modal = $("#modal");
+const zoom = $("#zoom");
 let openIndex = 0;
+let shots = [];      // いま開いている作品の制作物（gallery）
+let shotIndex = 0;
+const okImage = (p) => /^images\/[\w\-./]+$/.test(p || "") && !p.includes("..");   // images/ フォルダの中の画像だけを通す
 function openWork(i) {
   openIndex = (i + shownWorks.length) % shownWorks.length;
   const w = shownWorks[openIndex];
@@ -112,25 +119,68 @@ function openWork(i) {
   const credit = $("#modal-credit");
   credit.textContent = w.credit || "";
   credit.hidden = !w.credit;
-  // 画像は images/ フォルダの中のものだけを表示する
-  $("#modal-gallery").innerHTML = (w.gallery || [])
-    .filter((g) => /^images\/[\w\-./]+$/.test(g.src || "") && !g.src.includes(".."))
-    .map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption || "")}" loading="lazy" width="1600" height="1000">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("");
+  // 制作物のカード
+  shots = (w.gallery || []).filter((g) => okImage(g.src));
+  $("#modal-gallery").innerHTML = shots.map((g, k) => `
+    <li><button type="button" class="dcard" data-shot="${k}">
+      <span class="dcard-art"><img src="${esc(okImage(g.thumb) ? g.thumb : g.src)}" alt="" loading="lazy"></span>
+      <span class="dcard-work">${esc(w.title)}</span>
+      <span class="dcard-title">${esc(g.title || g.caption || "")}</span>
+      ${g.tag ? `<span class="dcard-tag">${esc(g.tag)}</span>` : ""}
+    </button></li>`).join("");
+  // other works：この作品の次から順に、最大4つ
+  const others = [];
+  for (let k = 1; k < shownWorks.length && others.length < 4; k++) others.push((openIndex + k) % shownWorks.length);
+  $("#modal-other").innerHTML = others.map((n) => `
+    <li><button type="button" class="dcard" data-index="${n}">
+      <span class="dcard-art">${poster(shownWorks[n], n)}</span>
+      <span class="dcard-title">${esc(shownWorks[n].title)}</span>
+      <span class="dcard-tag">${esc(shownWorks[n].year || "")}</span>
+    </button></li>`).join("");
+  $(".other").hidden = others.length === 0;
   const link = $("#modal-link");
   const url = /^https?:\/\//.test(w.url || "") ? w.url : "";   // http(s) のURLだけリンクにする
   link.hidden = !url;
   if (url) link.href = url; else link.removeAttribute("href");
-  if (!modal.open) modal.showModal();
+  if (!modal.open) {
+    modal.showModal();
+    history.pushState({ work: true }, "");   // ブラウザの「戻る」で一覧に戻れるようにする
+  }
   modal.scrollTop = 0;
 }
-$("#modal-prev").addEventListener("click", () => openWork(openIndex - 1));
-$("#modal-next").addEventListener("click", () => openWork(openIndex + 1));
-$("#modal-close").addEventListener("click", () => modal.close());
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
-modal.addEventListener("keydown", (e) => {
-  if (e.target.closest("input, textarea")) return;
-  if (e.key === "ArrowLeft") openWork(openIndex - 1);
-  if (e.key === "ArrowRight") openWork(openIndex + 1);
+// 閉じる：×、サイト名、「worksに戻る」、Esc、ブラウザの「戻る」
+["#modal-close", "#modal-home", "#modal-back"].forEach((id) => $(id).addEventListener("click", () => modal.close()));
+modal.addEventListener("close", () => { if (history.state && history.state.work) history.back(); });
+addEventListener("popstate", () => { if (zoom.open) zoom.close(); if (modal.open) modal.close(); });
+$("#modal-other").addEventListener("click", (e) => {
+  const b = e.target.closest(".dcard");
+  if (b) openWork(Number(b.dataset.index));
+});
+
+// 制作物を大きく見る（左右キーでも前後に移動できる）
+function showShot(k) {
+  shotIndex = (k + shots.length) % shots.length;
+  const g = shots[shotIndex];
+  const img = $("#zoom-img");
+  img.src = g.src;
+  img.alt = g.title || "";
+  $("#zoom-title").textContent = g.title || "";
+  $("#zoom-cap").textContent = g.caption || "";
+  $("#zoom-count").textContent = `${pad(shotIndex + 1)} / ${pad(shots.length)}`;
+  if (!zoom.open) zoom.showModal();
+  zoom.scrollTop = 0;
+}
+$("#modal-gallery").addEventListener("click", (e) => {
+  const b = e.target.closest(".dcard");
+  if (b) showShot(Number(b.dataset.shot));
+});
+$("#zoom-prev").addEventListener("click", () => showShot(shotIndex - 1));
+$("#zoom-next").addEventListener("click", () => showShot(shotIndex + 1));
+$("#zoom-close").addEventListener("click", () => zoom.close());
+zoom.addEventListener("click", (e) => { if (e.target === zoom || e.target.tagName === "FIGURE") zoom.close(); });
+zoom.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") showShot(shotIndex - 1);
+  if (e.key === "ArrowRight") showShot(shotIndex + 1);
 });
 
 // ============================

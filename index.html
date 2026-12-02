@@ -132,25 +132,50 @@
     <p>Copyright &copy; <span id="year"></span> kawakami tsuyoshi</p>
   </footer>
 
-  <!-- 作品の詳細 -->
+  <!-- 作品の詳細（全画面のページとして開く） -->
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
-    <button class="modal-close" id="modal-close" aria-label="閉じる"><span aria-hidden="true"></span></button>
-    <div class="modal-art" id="modal-art"></div>
-    <div class="modal-text">
-      <h3 id="modal-title"></h3>
-      <p class="modal-year" id="modal-meta"></p>
-      <p class="modal-desc" id="modal-desc"></p>
-      <dl class="modal-info">
-        <div><dt>担当</dt><dd id="modal-role"></dd></div>
-        <div><dt>ポイント</dt><dd id="modal-point"></dd></div>
-      </dl>
-      <p class="modal-credit" id="modal-credit" hidden></p>
-      <div class="modal-gallery" id="modal-gallery"></div>
-      <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener" hidden>サイトを見る ↗</a>
-      <div class="modal-nav">
-        <button type="button" id="modal-prev">← prev</button>
-        <button type="button" id="modal-next">next →</button>
+    <div class="detail-head">
+      <button type="button" class="detail-logo" id="modal-home">kawakami tsuyoshi</button>
+      <button type="button" class="modal-close" id="modal-close" aria-label="閉じる"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="detail">
+      <div class="modal-art" id="modal-art"></div>
+      <div class="detail-intro">
+        <div>
+          <h3 id="modal-title"></h3>
+          <p class="modal-year" id="modal-meta"></p>
+        </div>
+        <div>
+          <p class="modal-desc" id="modal-desc"></p>
+          <dl class="modal-info">
+            <div><dt>担当</dt><dd id="modal-role"></dd></div>
+            <div><dt>ポイント</dt><dd id="modal-point"></dd></div>
+          </dl>
+          <p class="modal-credit" id="modal-credit" hidden></p>
+          <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener" hidden>サイトを見る ↗</a>
+        </div>
       </div>
+      <!-- 制作物のカード（押すと大きく表示） -->
+      <ul class="detail-grid" id="modal-gallery"></ul>
+      <p class="detail-back"><button type="button" id="modal-back"><span aria-hidden="true">‹</span> worksに戻る</button></p>
+      <section class="other" aria-labelledby="other-title">
+        <h4 id="other-title">other works</h4>
+        <ul class="other-list" id="modal-other"></ul>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- 制作物を大きく見る -->
+  <dialog class="zoom" id="zoom" aria-label="画像を大きく表示">
+    <button type="button" class="modal-close" id="zoom-close" aria-label="閉じる"><span aria-hidden="true"></span></button>
+    <figure>
+      <img id="zoom-img" alt="">
+      <figcaption><b id="zoom-title"></b><span id="zoom-cap"></span></figcaption>
+    </figure>
+    <div class="zoom-nav">
+      <button type="button" id="zoom-prev">← prev</button>
+      <span id="zoom-count"></span>
+      <button type="button" id="zoom-next">next →</button>
     </div>
   </dialog>
 
