@@ -13,7 +13,7 @@
 - ファイル: `index.html`（構成）/ `styles.css`（見た目。色は先頭の `:root` で一括管理）/ `script.js`（作品データ `works` 配列と動き）
 - 確認方法: `index.html` をブラウザで開く。Playwright でスクリーンショットを撮って見た目を確認する
 - 作品の追加・変更は `script.js` の `works` 配列を編集する（`image` に画像パス、`glyph` に作品を表す1文字、`palette` に色 [メイン, 背景, サブ]）
-- FVのスライドと、作品詳細の最初の画像は、`logo: { src, bg, size, tall }` があればロゴマークを色の面の中央に置いて見せる（`logoArt()`）。一覧のカードは `image` のまま。ロゴは高解像度で用意する：sotto は `brand/sotto` の正式SVG、HSと暮らすは公式サイトのSVG、HSVCJ と ひとこと、そばに。はサイトの書体・色で描き直したPNG（2000px超、背景透明）。アヒルさんは文字のロゴがないのでキャラクター単体の絵
+- FVのスライドと、作品詳細の最初の画像は、`logo: { src, bg, size, tall }` があればロゴマークを色の面の中央に置いて見せる（`logoArt()`）。**商品がある作品（sotto のタオル、アヒルさんのシール・カレンダーなど）は logo を付けず、商品そのものの写真（`image`）を見せる**。logo を使うのはWebサイトの作品など。ロゴは高解像度で用意する：HSと暮らすは公式サイトのSVG、HSVCJ と ひとこと、そばに。はサイトの書体・色で描き直したPNG（2000px超、背景透明）
 - 画像がない作品は、`poster()` が glyph と palette から作品ごとの図柄（SVG）を自動生成して表示する
 - 作品の詳細は全画面のページとして開く（参考：gooddesigncompany.com の brands ページ）。大きな写真 → 左に作品名・右に説明 → 制作物のカード（3列）→「worksに戻る」→ other works
 - 制作物のカードは `gallery: [{ src: "images/…", title: "題", tag: "分類", caption: "説明", thumb: "カード用の画像（省略可）" }]` で足す。カードを押すと大きく表示される。`credit` は詳細に添える一文

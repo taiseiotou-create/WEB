@@ -35,7 +35,6 @@ const works = [
     ],
     palette: ["#149ee0", "#f4f8fb", "#1e3a5f"] },
   { title: "sotto（そっと）", glyph: "布", category: "Branding", year: "2026 — 制作中",
-    logo: { src: "images/sotto/logo-lockup.svg", bg: "#f4f0e6", size: 22 },   // 正式データ（brand/sotto）
     image: "images/sotto/cover.jpg",
     desc: "鹿児島の竹からうまれた、こすれにくい布もののブランド。HS（化膿性汗腺炎）の当事者が毎日気にしている「肌への摩擦」に寄り添い、縫い目を外に出し、肌にあたるタグを無くした肌着とタオルを、誰にでもやさしい日用品として届ける企画です。名前とコピーから考え、ロゴとマーク、タオルのタグ、パッケージ、ポスター、Webサイトまでを一貫して設計しました。",
     role: "企画、ネーミング、コピー、ロゴ・マーク、タグの仕様、パッケージ、ポスター、Webサイトのデザイン（AIと協働）",
@@ -120,7 +119,6 @@ const works = [
     ],
     palette: ["#456d86", "#f6f1e8", "#b5775f"] },
   { title: "HSVCJ「アヒルさん」のキャラクター展開", glyph: "鳥", category: "Branding", year: "2026",
-    logo: { src: "images/duck/daily-one.webp", bg: "#ffffff", size: 34, tall: true },   // 文字のロゴがないので、キャラクター単体の絵
     image: "images/duck/cover.webp",
     desc: "化膿性汗腺炎（HS）の患者会 HSVCJ のキャラクター「アヒルさん」の展開。胸に HS と入った水色のTシャツの白いアヒルです。病気の話は重くなりがちなので、会の入口に立って「今日はどう？」と声をかけてくれる存在として、サイト、毎日のお便り、LINEスタンプ、シール、カレンダーへと広げました。お便りサイト「ひとこと、そばに。」では、毎日ちがう絵で登場します。",
     role: "キャラクターの展開の企画、絵の方向づけ、スタンプ・シール・カレンダー・サイトのデザイン（AIと協働）",
@@ -203,6 +201,7 @@ function poster(work, i, sizes = SIZES_CARD) {
 }
 
 // ロゴマークの絵：作品の色の面の中央に、ロゴを置く（FVと詳細の最初の画像で使う）
+//   商品がある作品（sotto・アヒルさんなど）には logo を付けず、商品そのものの写真（image）を見せる
 //   logo: { src: 画像, bg: 背景色, size: 横幅の割合(%), tall: 縦長のときは高さで合わせる }
 function logoArt(w, sizes) {
   const l = w.logo;
