@@ -8,6 +8,7 @@
 //   palette: ポスターの色 [メイン, 背景, サブ]
 //   gallery: 詳細に並べる制作物 [{ src: "images/…", title: "題", tag: "分類", caption: "説明", thumb: "カード用の画像（省略可）" }, …]
 //            3列のカードで並び、押すと大きく表示される
+//   layout:  "web" にすると Webサイト向けの見せ方になる（大きな写真をブラウザの窓に入れ、画面を横幅いっぱいに縦へ積む）
 //   credit:  詳細に添える一文（例: 「自主企画（架空ブランド）／協力：◯◯」）
 //   draft:   true にすると下書き。アドレスの末尾に ?draft を付けたときだけ表示される
 // ============================
@@ -31,7 +32,7 @@ const works = [
       { src: "images/sotto/website.jpg", title: "Webサイト", tag: "2026  web", caption: "パソコンとスマホの画面" },
     ],
     palette: ["#2B4C7E", "#F4F0E6", "#A9C29A"] },
-  { title: "HSVCJ関連サイト「HSと暮らす」", glyph: "波", category: "Web", year: "2026",
+  { title: "HSVCJ関連サイト「HSと暮らす」", glyph: "波", category: "Web", year: "2026", layout: "web",
     image: "images/hs/top.jpg",
     url: "https://pat.hsvcj.jp/v25n/",
     desc: "化膿性汗腺炎（HS）と暮らす人のためのWebサイト。病気と治療の基本を読めるだけでなく、その日の痛みや症状、使った薬を記録し、診察の前に経過をまとめて医師に見せられます。記録は利用者の端末の中だけに保存し、内容を外へ送らない作りです。日本語と英語に対応。当事者の会 HSVCJ（HS Voices Connect Japan）のサイトとして制作しました。",
@@ -40,6 +41,7 @@ const works = [
     credit: "画面は公開中のサイトのものです。運営：HS Voices Connect Japan",
     gallery: [
       { src: "images/hs/top.jpg", title: "トップページ", tag: "2026  web", caption: "「HSを知る。症状と治療を記録する。」読む情報と、記録の道具を1つの入口にまとめた" },
+      { src: "images/hs/top-2.jpg", title: "トップページ（つづき）", tag: "2026  web", caption: "暮らしの体験テーマを、場面から探せる" },
       { src: "images/hs/record.jpg", title: "今日の記録", tag: "2026  web", caption: "その日の状態を、1問ずつ選んで記録する。必要な項目だけ入力できる" },
       { src: "images/hs/summary.jpg", title: "経過まとめ", tag: "2026  web", caption: "記録した変化や質問を、期間を選んで診察で見せやすい形に整理する" },
       { src: "images/hs/treatment.jpg", title: "治療・薬の記録", tag: "2026  web", caption: "使っている薬や日々のケアを残し、診察で振り返る" },
@@ -124,7 +126,14 @@ const okImage = (p) => /^images\/[\w\-./]+$/.test(p || "") && !p.includes("..");
 function openWork(i) {
   openIndex = (i + shownWorks.length) % shownWorks.length;
   const w = shownWorks[openIndex];
-  $("#modal-art").innerHTML = poster(w, openIndex);
+  const url = /^https?:\/\//.test(w.url || "") ? w.url : "";   // http(s) のURLだけリンクにする
+  const shortUrl = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const web = w.layout === "web" && okImage(w.image);       // Webサイト向けの見せ方
+  modal.classList.toggle("is-web", web);
+  // Webサイトは、淡いグレーの面にブラウザの窓を置いて、その中にトップ画面を見せる
+  $("#modal-art").innerHTML = web
+    ? `<span class="browser"><span class="browser-bar"><i></i><i></i><i></i><b>${esc(shortUrl)}</b></span><img src="${esc(w.image)}" alt=""></span>`
+    : poster(w, openIndex);
   $("#modal-title").textContent = w.title;
   $("#modal-meta").textContent = [w.company, w.category, w.year].filter(Boolean).join(" — ");
   $("#modal-desc").textContent = w.desc || "";
@@ -153,7 +162,7 @@ function openWork(i) {
     </button></li>`).join("");
   $(".other").hidden = others.length === 0;
   const link = $("#modal-link");
-  const url = /^https?:\/\//.test(w.url || "") ? w.url : "";   // http(s) のURLだけリンクにする
+  link.textContent = web ? `${shortUrl} ↗` : "サイトを見る ↗";
   link.hidden = !url;
   if (url) link.href = url; else link.removeAttribute("href");
   if (!modal.open) {

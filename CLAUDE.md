@@ -16,6 +16,7 @@
 - 画像がない作品は、`poster()` が glyph と palette から作品ごとの図柄（SVG）を自動生成して表示する
 - 作品の詳細は全画面のページとして開く（参考：gooddesigncompany.com の brands ページ）。大きな写真 → 左に作品名・右に説明 → 制作物のカード（3列）→「worksに戻る」→ other works
 - 制作物のカードは `gallery: [{ src: "images/…", title: "題", tag: "分類", caption: "説明", thumb: "カード用の画像（省略可）" }]` で足す。カードを押すと大きく表示される。`credit` は詳細に添える一文
+- Webサイトの作品は `layout: "web"` を足す（参考：gooddesigncompany.com の projects ページ）。大きな写真はグレーの面に置いたブラウザの窓になり、`gallery` の画面は横幅いっぱいに縦へ積まれる。画面は 1440×1016 で撮る
 - `draft: true` の作品は下書き。アドレスの末尾に `?draft` を付けたときだけ表示される（ただしデータ自体は公開ファイルに含まれるので、見られて困るものは入れない）
 - 自主企画「sotto」の正式なロゴ・マークのデータ（SVG）は `brand/sotto/`。川上さんが Illustrator で確定した形なので、形・比率は変えない（マークは藍 #2B4C7E の1色、文字は墨 #45423C）
 - デザイン方針：白背景・黒文字のミニマル（参考：gooddesigncompany.com の雰囲気）。欧文は Libre Caslon Text、和文は Shippori Mincho。装飾より作品を主役にする
