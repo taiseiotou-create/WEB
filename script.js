@@ -8,7 +8,9 @@
 //   palette: ポスターの色 [メイン, 背景, サブ]
 //   gallery: 詳細に並べる制作物 [{ src: "images/…", title: "題", tag: "分類", caption: "説明", thumb: "カード用の画像（省略可）" }, …]
 //            3列のカードで並び、押すと大きく表示される
-//   layout:  "web" にすると Webサイト向けの見せ方になる（大きな写真をブラウザの窓に入れ、画面を横幅いっぱいに縦へ積む）
+//   layout:  "web" にすると Webサイト向けの見せ方になる（画面を1枚ずつ、淡いグレーの面に影つきで縦へ積む）
+//            gallery の画像が最初から面つきのときは panel: true を足す
+//   figure:  説明の下に大きく見せる図解 { src: "images/…", alt: "図の内容の説明" }
 //   credit:  詳細に添える一文（例: 「自主企画（架空ブランド）／協力：◯◯」）
 //   draft:   true にすると下書き。アドレスの末尾に ?draft を付けたときだけ表示される
 // ============================
@@ -33,23 +35,25 @@ const works = [
     ],
     palette: ["#2B4C7E", "#F4F0E6", "#A9C29A"] },
   { title: "HSVCJ関連サイト「HSと暮らす」", glyph: "波", category: "Web", year: "2026", layout: "web",
-    image: "images/hs/top.jpg",
+    image: "images/hs/cover.webp",
     url: "https://pat.hsvcj.jp/v25n/",
     desc: "化膿性汗腺炎（HS）と暮らす人のためのWebサイト。病気と治療の基本を読めるだけでなく、その日の痛みや症状、使った薬を記録し、診察の前に経過をまとめて医師に見せられます。記録は利用者の端末の中だけに保存し、内容を外へ送らない作りです。日本語と英語に対応。当事者の会 HSVCJ（HS Voices Connect Japan）のサイトとして制作しました。",
     role: "企画、構成、コピー、デザイン、実装（AIと協働）",
     point: "体調がつらい日でも続けられるよう、1問ずつ選ぶだけの入力にしたこと。診断や判定はせず、「診察で伝える」ための整理に徹したこと",
     credit: "画面は公開中のサイトのものです。運営：HS Voices Connect Japan",
+    figure: { src: "images/hs/diagram.webp", alt: "このサイトでできること。知る、記録する、まとめる、伝える、の4つの流れ。診察のあとは、次の診察までまた記録する。ねらいは、変化を具体的に伝えられること、診察の時間を相談に使えること、安心して続けられること。" },
     gallery: [
-      { src: "images/hs/top.jpg", title: "トップページ", tag: "2026  web", caption: "「HSを知る。症状と治療を記録する。」読む情報と、記録の道具を1つの入口にまとめた" },
-      { src: "images/hs/top-2.jpg", title: "トップページ（つづき）", tag: "2026  web", caption: "暮らしの体験テーマを、場面から探せる" },
-      { src: "images/hs/record.jpg", title: "今日の記録", tag: "2026  web", caption: "その日の状態を、1問ずつ選んで記録する。必要な項目だけ入力できる" },
-      { src: "images/hs/summary.jpg", title: "経過まとめ", tag: "2026  web", caption: "記録した変化や質問を、期間を選んで診察で見せやすい形に整理する" },
-      { src: "images/hs/treatment.jpg", title: "治療・薬の記録", tag: "2026  web", caption: "使っている薬や日々のケアを残し、診察で振り返る" },
-      { src: "images/hs/note.jpg", title: "診察メモ", tag: "2026  web", caption: "医師の説明や、次回の診察で聞きたいことを残す" },
-      { src: "images/hs/guide.jpg", title: "HSについて知る", tag: "2026  web", caption: "症状、受診の目安、治療を、順を追って説明するページ" },
-      { src: "images/hs/voices.jpg", title: "体験テーマ", tag: "2026  web", caption: "仕事、服、家族など、暮らしの体験をテーマごとに読める" },
-      { src: "images/hs/en.jpg", title: "英語版", tag: "2026  web", caption: "日本語と英語を切り替えられる" },
-      { src: "images/hs/mobile.jpg", title: "スマートフォン", tag: "2026  web", caption: "片手で使えるよう、主な機能を画面の下に並べた" },
+      { src: "images/hs/top.webp", title: "トップページ", tag: "2026  web", caption: "「HSを知る。症状と治療を記録する。」読む情報と、記録の道具を1つの入口にまとめた" },
+      { src: "images/hs/top-2.webp", title: "トップページ（基本情報）", tag: "2026  web", caption: "はじめての人への案内と、HSの基本情報への入口" },
+      { src: "images/hs/top-3.webp", title: "トップページ（体験テーマ）", tag: "2026  web", caption: "暮らしの体験テーマを、場面から探せる" },
+      { src: "images/hs/record.webp", title: "今日の記録", tag: "2026  web", caption: "その日の状態を、1問ずつ選んで記録する。必要な項目だけ入力できる" },
+      { src: "images/hs/summary.webp", title: "経過まとめ", tag: "2026  web", caption: "記録した変化や質問を、期間を選んで診察で見せやすい形に整理する" },
+      { src: "images/hs/treatment.webp", title: "治療・薬の記録", tag: "2026  web", caption: "使っている薬や日々のケアを残し、診察で振り返る" },
+      { src: "images/hs/note.webp", title: "診察メモ", tag: "2026  web", caption: "医師の説明や、次回の診察で聞きたいことを残す" },
+      { src: "images/hs/guide.webp", title: "HSについて知る", tag: "2026  web", caption: "症状、受診の目安、治療を、順を追って説明するページ" },
+      { src: "images/hs/voices.webp", title: "体験テーマ", tag: "2026  web", caption: "仕事、服、家族など、暮らしの体験をテーマごとに読める" },
+      { src: "images/hs/en.webp", title: "英語版", tag: "2026  web", caption: "日本語と英語を切り替えられる" },
+      { src: "images/hs/mobile.webp", panel: true, title: "スマートフォン", tag: "2026  web", caption: "片手で使えるよう、主な機能を画面の下に並べた" },
     ],
     palette: ["#2f8fc8", "#fdf3f6", "#f3a6c0"] },
   { title: "てんぷれや「しごと棚」", glyph: "棚", category: "Product", year: "2026 — 制作中",
@@ -128,12 +132,14 @@ function openWork(i) {
   const w = shownWorks[openIndex];
   const url = /^https?:\/\//.test(w.url || "") ? w.url : "";   // http(s) のURLだけリンクにする
   const shortUrl = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const web = w.layout === "web" && okImage(w.image);       // Webサイト向けの見せ方
+  const web = w.layout === "web";       // Webサイト向けの見せ方
   modal.classList.toggle("is-web", web);
-  // Webサイトは、淡いグレーの面にブラウザの窓を置いて、その中にトップ画面を見せる
-  $("#modal-art").innerHTML = web
-    ? `<span class="browser"><span class="browser-bar"><i></i><i></i><i></i><b>${esc(shortUrl)}</b></span><img src="${esc(w.image)}" alt=""></span>`
-    : poster(w, openIndex);
+  $("#modal-art").innerHTML = poster(w, openIndex);
+  // 図解（あれば）
+  const fig = $("#modal-figure");
+  const hasFig = w.figure && okImage(w.figure.src);
+  fig.hidden = !hasFig;
+  fig.innerHTML = hasFig ? `<img src="${esc(w.figure.src)}" alt="${esc(w.figure.alt || "")}" loading="lazy">` : "";
   $("#modal-title").textContent = w.title;
   $("#modal-meta").textContent = [w.company, w.category, w.year].filter(Boolean).join(" — ");
   $("#modal-desc").textContent = w.desc || "";
@@ -145,7 +151,7 @@ function openWork(i) {
   // 制作物のカード
   shots = (w.gallery || []).filter((g) => okImage(g.src));
   $("#modal-gallery").innerHTML = shots.map((g, k) => `
-    <li><button type="button" class="dcard" data-shot="${k}">
+    <li><button type="button" class="dcard${g.panel ? " is-panel" : ""}" data-shot="${k}">
       <span class="dcard-art"><img src="${esc(okImage(g.thumb) ? g.thumb : g.src)}" alt="" loading="lazy"></span>
       <span class="dcard-work">${esc(w.title)}</span>
       <span class="dcard-title">${esc(g.title || g.caption || "")}</span>

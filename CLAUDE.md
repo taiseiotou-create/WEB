@@ -16,7 +16,9 @@
 - 画像がない作品は、`poster()` が glyph と palette から作品ごとの図柄（SVG）を自動生成して表示する
 - 作品の詳細は全画面のページとして開く（参考：gooddesigncompany.com の brands ページ）。大きな写真 → 左に作品名・右に説明 → 制作物のカード（3列）→「worksに戻る」→ other works
 - 制作物のカードは `gallery: [{ src: "images/…", title: "題", tag: "分類", caption: "説明", thumb: "カード用の画像（省略可）" }]` で足す。カードを押すと大きく表示される。`credit` は詳細に添える一文
-- Webサイトの作品は `layout: "web"` を足す（参考：gooddesigncompany.com の projects ページ）。大きな写真はグレーの面に置いたブラウザの窓になり、`gallery` の画面は横幅いっぱいに縦へ積まれる。画面は 1440×1016 で撮る
+- Webサイトの作品は `layout: "web"` を足す（参考：gooddesigncompany.com の projects ページ）。`gallery` の画面が、淡いグレーの面に影つきで1枚ずつ縦に積まれる。`image` にはブラウザの窓を描いた表紙画像を入れる。`figure: { src, alt }` を足すと、説明の下に図解を大きく見せる
+- サイトの画面を撮るときは、日本語書体 Noto Sans CJK JP を入れ（`apt-get install -y fonts-noto-cjk`）、1440×1016・2倍の解像度（deviceScaleFactor: 2）で撮って WebP で保存する。書体が無いと中国語用の書体で代用され、文字の形が崩れる
+- 画像のまわりに線は引かない。白い画面は、グレーの面と影で背景から浮かせる
 - `draft: true` の作品は下書き。アドレスの末尾に `?draft` を付けたときだけ表示される（ただしデータ自体は公開ファイルに含まれるので、見られて困るものは入れない）
 - 自主企画「sotto」の正式なロゴ・マークのデータ（SVG）は `brand/sotto/`。川上さんが Illustrator で確定した形なので、形・比率は変えない（マークは藍 #2B4C7E の1色、文字は墨 #45423C）
 - デザイン方針：白背景・黒文字のミニマル（参考：gooddesigncompany.com の雰囲気）。欧文は Libre Caslon Text、和文は Shippori Mincho。装飾より作品を主役にする
