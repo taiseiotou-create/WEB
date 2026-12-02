@@ -85,6 +85,15 @@ button { font: inherit; color: inherit; }
   transform: scale(1.06); transition: transform 7s linear;   /* ゆっくり寄っていく */
 }
 .slide.is-active svg, .slide.is-active img { transform: scale(1); }
+/* ロゴマークの絵（FVと詳細の最初の画像）：色の面の中央にロゴを置く */
+.logo-art { position: absolute; inset: 0; display: grid; place-items: center; }
+.modal-art .logo-art { position: relative; width: 100%; height: 100%; }
+.slide .logo-art img, .modal-art .logo-art img {
+  width: auto; height: auto; max-width: 84%; max-height: 72%; object-fit: contain;
+}
+.slide .logo-art img { transform: scale(1.03); transition: transform 7s ease-out; }
+.slide.is-active .logo-art img { transform: scale(1); }
+@media (max-width: 760px) { .slide .logo-art img, .modal-art .logo-art img { max-width: 80%; } }
 .hero-bar {
   height: 56px; padding: 0 var(--side);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;

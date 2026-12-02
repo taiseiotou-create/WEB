@@ -16,6 +16,7 @@
 // ============================
 const works = [
   { title: "sotto（そっと）", glyph: "布", category: "Branding", year: "2026 — 制作中",
+    logo: { src: "images/sotto/logo-lockup.svg", bg: "#f4f0e6", size: 22 },   // 正式データ（brand/sotto）
     image: "images/sotto/cover.jpg",
     desc: "鹿児島の竹からうまれた、こすれにくい布もののブランド。HS（化膿性汗腺炎）の当事者が毎日気にしている「肌への摩擦」に寄り添い、縫い目を外に出し、肌にあたるタグを無くした肌着とタオルを、誰にでもやさしい日用品として届ける企画です。名前とコピーから考え、ロゴとマーク、タオルのタグ、パッケージ、ポスター、Webサイトまでを一貫して設計しました。",
     role: "企画、ネーミング、コピー、ロゴ・マーク、タグの仕様、パッケージ、ポスター、Webサイトのデザイン（AIと協働）",
@@ -35,6 +36,7 @@ const works = [
     ],
     palette: ["#2B4C7E", "#F4F0E6", "#A9C29A"] },
   { title: "HSVCJ 公式サイト", glyph: "声", category: "Web", year: "2026", layout: "web",
+    logo: { src: "images/hsvcj/logo.png", bg: "#ffffff", size: 62 },
     image: "images/hsvcj/cover.webp",
     url: "https://hsvcj.jp/",
     desc: "化膿性汗腺炎（HS）の患者会 HSVCJ（HS Voices Connect Japan／声でつながる会）の公式サイト。「HSを知る。経験を伝える。」を掲げ、病気と受診の情報、患者の体験、会からのお知らせを発信しています。症状が気になっている人、HSと暮らしている人、医療・研究に関わる人、活動を支えたい人、それぞれに入口を用意しました。記録サイト「HSと暮らす」などの関連サイトや LINE にも、ここからつながります。日本語と英語に対応。",
@@ -58,6 +60,7 @@ const works = [
     ],
     palette: ["#1e3a5f", "#f2f0f7", "#8f86c9"] },
   { title: "HSVCJ関連サイト「HSと暮らす」", glyph: "波", category: "Web", year: "2026", layout: "web",
+    logo: { src: "images/hs/logo.svg", bg: "#ffffff", size: 54 },   // 公式データ（サイトのSVG）
     image: "images/hs/cover.webp",
     url: "https://pat.hsvcj.jp/v25n/",
     desc: "化膿性汗腺炎（HS）と暮らす人のためのWebサイト。病気と治療の基本を読めるだけでなく、その日の痛みや症状、使った薬を記録し、診察の前に経過をまとめて医師に見せられます。記録は利用者の端末の中だけに保存し、内容を外へ送らない作りです。日本語と英語に対応。当事者の会 HSVCJ（HS Voices Connect Japan）のサイトとして制作しました。",
@@ -80,6 +83,7 @@ const works = [
     ],
     palette: ["#2f8fc8", "#fdf3f6", "#f3a6c0"] },
   { title: "ひとこと、そばに。", glyph: "便", category: "Web", year: "2026", layout: "web",
+    logo: { src: "images/kotoba/logo.png", bg: "#f7f5f0", size: 50 },
     image: "images/kotoba/cover.webp",
     url: "https://kotoba.hsvcj.jp/",
     desc: "HS（化膿性汗腺炎）の患者さんへ、アヒルさんから毎日ひとつの言葉が届くWebサイト。画面のまん中に置かれた封筒を開くと、縦書きの短い言葉と、その日のアヒルさんの絵が現れます。気に入った言葉は「しまう」で自分のブラウザーの中にとっておけ、過ぎた日のお便りも一覧から読めます。日本語と英語に対応。当事者の会 HSVCJ（HS Voices Connect Japan）のサイトとして制作しました。",
@@ -97,6 +101,7 @@ const works = [
     ],
     palette: ["#456d86", "#f6f1e8", "#b5775f"] },
   { title: "HSVCJ「アヒルさん」のキャラクター展開", glyph: "鳥", category: "Branding", year: "2026",
+    logo: { src: "images/duck/daily-one.webp", bg: "#ffffff", size: 34, tall: true },   // 文字のロゴがないので、キャラクター単体の絵
     image: "images/duck/cover.webp",
     desc: "化膿性汗腺炎（HS）の患者会 HSVCJ のキャラクター「アヒルさん」の展開。胸に HS と入った水色のTシャツの白いアヒルです。病気の話は重くなりがちなので、会の入口に立って「今日はどう？」と声をかけてくれる存在として、サイト、毎日のお便り、LINEスタンプ、シール、カレンダーへと広げました。お便りサイト「ひとこと、そばに。」では、毎日ちがう絵で登場します。",
     role: "キャラクターの展開の企画、絵の方向づけ、スタンプ・シール・カレンダー・サイトのデザイン（AIと協働）",
@@ -120,6 +125,7 @@ const works = [
     ],
     palette: ["#1f9fe0", "#f4f8fb", "#f5b82e"] },
   { title: "このポートフォリオサイト", glyph: "伝", category: "Web", year: "2026",
+    logo: { src: "images/site-logo.png", bg: "#ffffff", size: 46 },
     desc: "いま見ているこのサイト。コンセプトは「言葉が、かたちになる」。トップのコピーは数千の粒でできていて、マウスでくずれ、クリックすると別の言葉に組み変わります。81-web.com に掲載された179件のポートフォリオサイトを分析し、番号付きの作品リストや横スクロールの章立てなど、見せ方の考え方を取り入れました。会社での実績は、パスワードで暗号化してログインした人だけが読める仕組みにしています。",
     role: "企画、コピー、デザイン、実装（HTML・CSS・JavaScript。AIと協働）",
     point: "動きで印象を残しつつ、「動きを止める」ボタンや読み上げ対応など、誰でも見やすい作りに",
@@ -177,6 +183,16 @@ function poster(work, i, sizes = SIZES_CARD) {
     <rect width="600" height="750" fill="${b}"/>${layouts[i % layouts.length]}</svg>`;
 }
 
+// ロゴマークの絵：作品の色の面の中央に、ロゴを置く（FVと詳細の最初の画像で使う）
+//   logo: { src: 画像, bg: 背景色, size: 横幅の割合(%), tall: 縦長のときは高さで合わせる }
+function logoArt(w, sizes) {
+  const l = w.logo;
+  if (!l || !/^images\/[\w\-./]+$/.test(l.src || "")) return "";
+  const size = Math.min(90, Math.max(10, Number(l.size) || 50));
+  const dim = l.tall ? `height:${size * 1.6}%` : `width:${size}%`;
+  return `<div class="logo-art" style="background:${color(l.bg, "#ffffff")}"><img ${imgAttrs(l.src, sizes)} alt="" style="${dim}"></div>`;
+}
+
 // ============================
 // 作品の詳細（全画面のページとして開く）
 //   大きな写真 → 作品名と説明 → 制作物のカード → worksに戻る → other works
@@ -195,7 +211,7 @@ function openWork(i) {
   const shortUrl = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const web = w.layout === "web";       // Webサイト向けの見せ方
   modal.classList.toggle("is-web", web);
-  $("#modal-art").innerHTML = poster(w, openIndex, "90vw");
+  $("#modal-art").innerHTML = logoArt(w, "60vw") || poster(w, openIndex, "90vw");   // ロゴがあればロゴを最初に見せる
   // 図解（あれば）
   const fig = $("#modal-figure");
   const hasFig = w.figure && okImage(w.figure.src);
@@ -291,8 +307,8 @@ slidesEl.setAttribute("aria-hidden", "true");
 // 縦長の絵柄を切らずに中央へ置き、左右は絵柄の背景色で埋める
 slidesEl.innerHTML = FEATURED.map((wi) => {
   const w = works[wi];
-  const bg = w.image ? "" : ` style="background:${color((w.palette || [])[1], "#f5f5f5")}"`;
-  const art = w.image ? poster(w, wi, "100vw") : poster(w, wi).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"');
+  const bg = w.image || w.logo ? "" : ` style="background:${color((w.palette || [])[1], "#f5f5f5")}"`;
+  const art = logoArt(w, "60vw") || (w.image ? poster(w, wi, "100vw") : poster(w, wi).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"'));
   return `<div class="slide"${bg}>${art}</div>`;
 }).join("");
 const slides = [...slidesEl.children];
