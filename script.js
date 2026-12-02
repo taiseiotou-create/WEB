@@ -19,6 +19,7 @@ const works = [
     point: "「病気の人のための商品」ではなく「誰にでもやさしい布もの」として伝えたこと。パッケージにマークの形の窓をあけ、タオルそのものがマークになり、買う前に手ざわりを確かめられるようにしたこと",
     credit: "自主企画（架空のブランド）です。商品・価格は実在しません。商品の写真は、デザインをもとにAIで生成したイメージです。協力：HSVCJ",
     gallery: [
+      { src: "images/sotto/photo-lineup.jpg", title: "商品一式", tag: "2026  product / package", caption: "帯を巻いたタオル3色、贈りものの箱、テープループの付いたタオル。生成り・若葉・藍の3色でそろえた" },
       { src: "images/sotto/logo.jpg", title: "ロゴ", tag: "2026  CI/VI", caption: "角のない細い線の文字と、半月を3枚重ねたマーク。横組み・縦組み・藍の地の3通り" },
       { src: "images/sotto/mark.jpg", title: "マーク「たたむ」", tag: "2026  CI/VI", caption: "半月は竹の葉であり、折れた一枚の布。3枚で「竹・布・肌」、三つ折りにたたんだタオルの姿になる" },
       { src: "images/sotto/tape.jpg", thumb: "images/sotto/photo-tape.jpg", title: "テープループのタグ", tag: "2026  product", caption: "肌にあたるタグをやめ、ロゴを刺繍した白いテープをヘムと一緒に縫い込んだ。輪になっていて、タオル掛けにもなる" },
