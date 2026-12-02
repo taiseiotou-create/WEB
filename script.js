@@ -151,8 +151,17 @@ const color = (v, d) => (/^#[0-9a-f]{3,8}$/i.test(v || "") ? v : d);   // 色の
 // 作品ごとのイメージ（画像がないときに自動で描く）
 //   作品を表す1文字（glyph）と色（palette）で、作品ごとに違う図柄にする
 // ============================
-function poster(work, i) {
-  if (work.image) return `<img src="${esc(work.image)}" alt="" loading="lazy">`;
+// 画像のタグを作る。images/sizes.js に小さい版の一覧があれば、表示する大きさに合った版をブラウザに選ばせる
+//   sizes: その場所での表示幅の目安（例 "33vw" は画面の幅の3分の1）
+function imgAttrs(src, sizes) {
+  const v = (window.IMG_SIZES || {})[src];
+  if (!v || !v[1].length) return `src="${esc(src)}"`;
+  const set = v[1].map((w) => `${src.replace(/\.webp$/, `-w${w}.webp`)} ${w}w`).concat(`${src} ${v[0]}w`).join(", ");
+  return `src="${esc(src)}" srcset="${esc(set)}" sizes="${esc(sizes)}"`;
+}
+const SIZES_CARD = "(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw";
+function poster(work, i, sizes = SIZES_CARD) {
+  if (work.image) return `<img ${imgAttrs(work.image, sizes)} alt="" loading="lazy">`;
   const p = work.palette || [];
   const a = color(p[0], "#141414"), b = color(p[1], "#f5f5f5"), c = color(p[2], "#141414");
   const g = esc(work.glyph || [...work.title][0]);
@@ -186,12 +195,12 @@ function openWork(i) {
   const shortUrl = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const web = w.layout === "web";       // Webサイト向けの見せ方
   modal.classList.toggle("is-web", web);
-  $("#modal-art").innerHTML = poster(w, openIndex);
+  $("#modal-art").innerHTML = poster(w, openIndex, "90vw");
   // 図解（あれば）
   const fig = $("#modal-figure");
   const hasFig = w.figure && okImage(w.figure.src);
   fig.hidden = !hasFig;
-  fig.innerHTML = hasFig ? `<img src="${esc(w.figure.src)}" alt="${esc(w.figure.alt || "")}" loading="lazy">` : "";
+  fig.innerHTML = hasFig ? `<img ${imgAttrs(w.figure.src, "(max-width: 760px) 860px, 90vw")} alt="${esc(w.figure.alt || "")}" loading="lazy">` : "";
   $("#modal-title").textContent = w.title;
   $("#modal-meta").textContent = [w.company, w.category, w.year].filter(Boolean).join(" — ");
   $("#modal-desc").textContent = w.desc || "";
@@ -204,7 +213,7 @@ function openWork(i) {
   shots = (w.gallery || []).filter((g) => okImage(g.src));
   $("#modal-gallery").innerHTML = shots.map((g, k) => `
     <li><button type="button" class="dcard${g.panel ? " is-panel" : ""}" data-shot="${k}">
-      <span class="dcard-art"><img src="${esc(okImage(g.thumb) ? g.thumb : g.src)}" alt="" loading="lazy"></span>
+      <span class="dcard-art"><img ${imgAttrs(okImage(g.thumb) ? g.thumb : g.src, web ? (g.panel ? "90vw" : "78vw") : "(max-width: 760px) 50vw, 30vw")} alt="" loading="lazy"></span>
       <span class="dcard-work">${esc(w.title)}</span>
       <span class="dcard-title">${esc(g.title || g.caption || "")}</span>
       ${g.tag ? `<span class="dcard-tag">${esc(g.tag)}</span>` : ""}
@@ -214,7 +223,7 @@ function openWork(i) {
   for (let k = 1; k < shownWorks.length && others.length < 4; k++) others.push((openIndex + k) % shownWorks.length);
   $("#modal-other").innerHTML = others.map((n) => `
     <li><button type="button" class="dcard" data-index="${n}">
-      <span class="dcard-art">${poster(shownWorks[n], n)}</span>
+      <span class="dcard-art">${poster(shownWorks[n], n, "(max-width: 760px) 46vw, 23vw")}</span>
       <span class="dcard-title">${esc(shownWorks[n].title)}</span>
       <span class="dcard-tag">${esc(shownWorks[n].year || "")}</span>
     </button></li>`).join("");
@@ -243,6 +252,11 @@ function showShot(k) {
   shotIndex = (k + shots.length) % shots.length;
   const g = shots[shotIndex];
   const img = $("#zoom-img");
+  const zv = (window.IMG_SIZES || {})[g.src];
+  if (zv && zv[1].length) {
+    img.srcset = zv[1].map((w) => `${g.src.replace(/\.webp$/, `-w${w}.webp`)} ${w}w`).concat(`${g.src} ${zv[0]}w`).join(", ");
+    img.sizes = "90vw";
+  } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
   img.src = g.src;
   img.alt = g.title || "";
   $("#zoom-title").textContent = g.title || "";
@@ -278,7 +292,7 @@ slidesEl.setAttribute("aria-hidden", "true");
 slidesEl.innerHTML = FEATURED.map((wi) => {
   const w = works[wi];
   const bg = w.image ? "" : ` style="background:${color((w.palette || [])[1], "#f5f5f5")}"`;
-  const art = w.image ? poster(w, wi) : poster(w, wi).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"');
+  const art = w.image ? poster(w, wi, "100vw") : poster(w, wi).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"');
   return `<div class="slide"${bg}>${art}</div>`;
 }).join("");
 const slides = [...slidesEl.children];
