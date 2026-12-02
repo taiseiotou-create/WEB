@@ -296,3 +296,6 @@ button { font: inherit; color: inherit; }
 .modal-link { display: inline-block; margin-top: 24px; font-size: 0.9rem; letter-spacing: 0.1em; border-bottom: 1px solid var(--ink); }
 .modal-credit[hidden] { display: none; }
 .modal-credit { margin: 18px 0 0; font-family: var(--mincho); font-size: 0.8rem; color: var(--muted); }
+
+/* 白い画面の画像が背景に溶けないよう、画像の枠に細い線を引く */
+.card-art, .dcard-art, .modal-art, .zoom img { outline: 1px solid var(--line); outline-offset: -1px; }
