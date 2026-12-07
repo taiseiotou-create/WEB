@@ -56,7 +56,7 @@ const works = [
     ],
     palette: ["#2B4C7E", "#F4F0E6", "#A9C29A"] },
   { title: "HSVCJ 公式サイト", glyph: "声", category: "Web", year: "2026", layout: "web",
-    logo: { src: "images/hsvcj/logo.png", bg: "#ffffff", size: 62 },
+    logo: { src: "images/hsvcj/logo-white.svg", bg: "#1e3a5f", size: 56 },   // 正式データ（brand/hsvcj）を、ロゴの紺の面に白抜きで
     image: "images/hsvcj/cover.webp",
     url: "https://hsvcj.jp/",
     desc: "化膿性汗腺炎（HS）の患者会 HSVCJ（HS Voices Connect Japan／声でつながる会）の公式サイト。「HSを知る。経験を伝える。」を掲げ、病気と受診の情報、患者の体験、会からのお知らせを発信しています。症状が気になっている人、HSと暮らしている人、医療・研究に関わる人、活動を支えたい人、それぞれに入口を用意しました。記録サイト「HSと暮らす」などの関連サイトや LINE にも、ここからつながります。日本語と英語に対応。",
