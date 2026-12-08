@@ -332,3 +332,10 @@ button { font: inherit; color: inherit; }
 
 /* 大きく見るとき：白い画面も背景から浮いて見えるよう、やわらかい影をつける */
 .zoom img { box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 18px 50px rgb(30 40 60 / .14); }
+
+/* お問い合わせフォームへのリンク */
+.contact-form-link { display: inline-flex; align-items: baseline; gap: .4em; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .1em; transition: opacity .3s; }
+.contact-form-link span { font-family: var(--serif); transition: transform .3s; display: inline-block; }
+.contact-form-link:hover { opacity: .7; }
+.contact-form-link:hover span { transform: translateX(4px); }
+.contact-big .contact-form-link { font-family: var(--mincho); font-size: clamp(1.6rem, 4.2vw, 3.2rem); letter-spacing: 0.08em; }
