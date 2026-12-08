@@ -32,8 +32,8 @@ const works = [
       { src: "images/tram/set-sites.webp", thumb: "images/tram/set-sites-thumb.webp", title: "患者向けサイト（ティール／れんが色）", tag: "2026  advertising", caption: "記録サイト「HSと暮らす」と、毎日のお便り「ひとこと、そばに。」" },
       { src: "images/tram/set-line.webp", thumb: "images/tram/set-line-thumb.webp", title: "LINE（緑）", tag: "2026  advertising", caption: "「今日は、どう？」から、友だち追加のQRコードへ" },
       { src: "images/tram/wrap.webp", title: "車体のデザイン", tag: "2026  advertising", caption: "上はもとの7500形（ユートラムIII）。塗り分けの形を生かし、帯を青、上とすそを白に。窓とドアのガラスには貼らない" },
-      { src: "images/tram/ceiling.webp", title: "天井 4枚", tag: "2026  advertising", caption: "長さ2mの面。見上げた人に、主題ごとのひとことを" },
-      { src: "images/tram/small.webp", title: "中央額面・柱・つり革・ダクトカバー・カードリーダー", tag: "2026  advertising", caption: "降りぎわの中央額面は3つの行き先。柱は、のぞくアヒルさんとQRコードを交互に" },
+      { src: "images/tram/ceiling.webp", thumb: "images/tram/ceiling-thumb.webp", title: "天井 4枚", tag: "2026  advertising", caption: "長さ2mの面。見上げた人に、主題ごとのひとことを" },
+      { src: "images/tram/small.webp", thumb: "images/tram/small-thumb.webp", title: "中央額面・柱・つり革・ダクトカバー・カードリーダー", tag: "2026  advertising", caption: "降りぎわの中央額面は3つの行き先。柱は、のぞくアヒルさんとQRコードを交互に" },
     ],
     palette: ["#0e9bdc", "#f4f8fb", "#1e3a5f"] },
   { title: "sotto（そっと）", glyph: "布", category: "Branding", year: "2026 — 制作中",
@@ -317,7 +317,7 @@ slidesEl.setAttribute("aria-hidden", "true");
 slidesEl.innerHTML = FEATURED.map((wi) => {
   const w = works[wi];
   const bg = w.image || w.logo ? "" : ` style="background:${color((w.palette || [])[1], "#f5f5f5")}"`;
-  const art = logoArt(w, "60vw") || (w.image ? poster(w, wi, "100vw") : poster(w, wi).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"'));
+  const art = logoArt(w, "60vw") || (w.image ? poster(w, wi, "(max-width: 760px) 180vw, 100vw") : poster(w, wi).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"'));
   return `<div class="slide"${bg}>${art}</div>`;
 }).join("");
 const slides = [...slidesEl.children];
