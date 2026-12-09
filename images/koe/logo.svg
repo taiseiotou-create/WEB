@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="290" viewBox="175 195 1700 290">
+<title>コエとカタチ</title>
+<desc>「こえ」と「かたち」を、文字から文字へ続く青い糸で結ぶロゴ。</desc>
+<defs><mask id="crossing" maskUnits="userSpaceOnUse" x="175" y="195" width="1700" height="290"><rect x="175" y="195" width="1700" height="290" fill="white"/><path d="M889 346L910 363" fill="none" stroke="black" stroke-width="23"/></mask></defs>
+<g fill="none" stroke="#367b9e" stroke-linecap="round" stroke-linejoin="round">
+<!-- Optical weight is lighter on the travelling strand than on the letters. -->
+<path d="M402 354C439 386 470 405 508 400C558 395 613 382 666 375C716 368 744 383 782 392C829 404 869 380 896 357" stroke-width="12" mask="url(#crossing)"/>
+<!-- コ -->
+<path d="M220 279C277 279 344 276 398 275C415 274 420 284 415 302L398 369C391 402 377 413 341 416C293 421 245 420 201 418" stroke-width="16"/>
+<!-- エ: the shared lower stroke leads into と. -->
+<path d="M541 278C593 280 656 275 706 273M617 279C625 299 612 347 606 385" stroke-width="16"/>
+<!-- と: a single loose loop and an open bowl, with breathing space between them. -->
+<path d="M896 357C916 337 925 317 914 304C903 290 887 301 887 317C888 344 915 368 944 369" stroke-width="13"/>
+<path d="M939 370C905 379 873 401 875 423C878 452 927 465 981 443" stroke-width="14"/>
+<!-- The end of と rises directly into the upper stroke of カ. -->
+<path d="M944 369C993 367 1037 339 1075 309C1118 278 1148 276 1190 278L1269 277" stroke-width="12"/>
+<!-- カ -->
+<path d="M1269 277C1288 277 1294 289 1289 307L1263 368C1249 405 1237 435 1218 436C1205 436 1198 431 1188 421M1205 223C1194 267 1178 307 1160 341C1137 383 1097 423 1062 444" stroke-width="16"/>
+<!-- The departing stroke lifts toward the first stroke of タ. -->
+<path d="M1263 368C1302 384 1347 361 1384 329C1416 300 1440 263 1454 235" stroke-width="14"/>
+<!-- タ -->
+<path d="M1459 273L1540 268C1554 267 1555 276 1549 288C1518 354 1451 415 1367 451" stroke-width="16"/>
+<!-- The internal stroke of タ becomes the crossbar of チ. -->
+<path d="M1431 333C1473 353 1513 374 1554 377C1603 383 1624 359 1668 335C1711 312 1766 314 1845 316" stroke-width="13"/>
+<!-- チ -->
+<path d="M1672 272C1723 265 1770 251 1790 228M1745 285C1749 327 1743 375 1720 410C1707 433 1668 454 1643 462" stroke-width="16"/>
+</g></svg>
