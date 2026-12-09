@@ -80,7 +80,7 @@ const works = [
     ],
     palette: ["#1e3a5f", "#f2f0f7", "#8f86c9"] },
   { title: "HSVCJ関連サイト「HSと暮らす」", glyph: "波", category: "Web", year: "2026", layout: "web",
-    logo: { src: "images/hs/logo.svg", bg: "#ffffff", size: 54 },   // 公式データ（サイトのSVG）
+    logo: { src: "images/hs/logo.svg", bg: "#e6f4fa", size: 54 },   // 公式データ（サイトのSVG）
     image: "images/hs/cover.webp",
     url: "https://pat.hsvcj.jp/v25n/",
     desc: "化膿性汗腺炎（HS）と暮らす人のためのWebサイト。病気と治療の基本を読めるだけでなく、その日の痛みや症状、使った薬を記録し、診察の前に経過をまとめて医師に見せられます。記録は利用者の端末の中だけに保存し、内容を外へ送らない作りです。日本語と英語に対応。当事者の会 HSVCJ（HS Voices Connect Japan）のサイトとして制作しました。",
