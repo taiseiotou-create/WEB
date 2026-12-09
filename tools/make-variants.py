@@ -17,7 +17,8 @@ sizes = {}
 for p in sorted((ROOT / "images").rglob("*.webp")):
     if re.search(r"-w\d+\.webp$", p.name):
         continue  # すでに小さい版
-    im = Image.open(p).convert("RGB")
+    im = Image.open(p)
+    im = im.convert("RGBA" if "A" in im.getbands() else "RGB")   # 背景が透明な画像は、透明のまま縮める
     made = []
     for w in WIDTHS:
         if w >= im.width * 0.9:
