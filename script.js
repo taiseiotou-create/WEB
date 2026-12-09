@@ -46,7 +46,7 @@ const works = [
       { src: "images/sotto/photo-lineup.webp", title: "商品一式", tag: "2026  product / package", caption: "帯を巻いたタオル3色、贈りものの箱、テープループの付いたタオル。生成り・若葉・藍の3色でそろえた" },
       { src: "images/sotto/logo.jpg", title: "ロゴ", tag: "2026  CI/VI", caption: "角のない細い線の文字と、半月を3枚重ねたマーク。横組み・縦組み・藍の地の3通り" },
       { src: "images/sotto/mark.jpg", title: "マーク「たたむ」", tag: "2026  CI/VI", caption: "半月は竹の葉であり、折れた一枚の布。3枚で「竹・布・肌」、三つ折りにたたんだタオルの姿になる" },
-      { src: "images/sotto/tape.jpg", thumb: "images/sotto/photo-tape.webp", title: "テープループのタグ", tag: "2026  product", caption: "肌にあたるタグをやめ、ロゴを刺繍した白いテープをヘムと一緒に縫い込んだ。輪になっていて、タオル掛けにもなる" },
+      { src: "images/sotto/tape.webp", thumb: "images/sotto/photo-tape.webp", title: "テープループのタグ", tag: "2026  product", caption: "肌にあたるタグをやめ、ロゴを刺繍した白いテープをヘムと一緒に縫い込んだ。輪になっていて、タオル掛けにもなる" },
       { src: "images/sotto/photo-sleeve.webp", title: "窓のある帯", tag: "2026  package", caption: "帯にマークの形の穴をあけた。印刷ではなく、タオルそのものがマークになる。同じ帯で、生成り・若葉・藍の3色" },
       { src: "images/sotto/photo-touch.webp", title: "ふれて確かめる窓", tag: "2026  package", caption: "窓から指を入れて、手ざわりを確かめられる。「こすれない」を、買う前に肌で知ってもらうための仕掛け" },
       { src: "images/sotto/photo-box.webp", title: "贈りものの箱", tag: "2026  package", caption: "ふたの3つの窓から、若葉・生成り・藍のタオルが1枚ずつのぞく。「竹・布・肌」が、開ける前から伝わる" },
