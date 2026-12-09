@@ -103,7 +103,7 @@ const works = [
     ],
     palette: ["#2f8fc8", "#fdf3f6", "#f3a6c0"] },
   { title: "ひとこと、そばに。", glyph: "便", category: "Web", year: "2026", layout: "web",
-    logo: { src: "images/kotoba/logo.png", bg: "#f7f5f0", size: 50 },
+    logo: { src: "images/kotoba/logo.svg", bg: "#f7f4ea", size: 54 },
     image: "images/kotoba/cover.webp",
     url: "https://kotoba.hsvcj.jp/",
     desc: "HS（化膿性汗腺炎）の患者さんへ、アヒルさんから毎日ひとつの言葉が届くWebサイト。画面のまん中に置かれた封筒を開くと、縦書きの短い言葉と、その日のアヒルさんの絵が現れます。気に入った言葉は「しまう」で自分のブラウザーの中にとっておけ、過ぎた日のお便りも一覧から読めます。日本語と英語に対応。当事者の会 HSVCJ（HS Voices Connect Japan）のサイトとして制作しました。",
