@@ -238,7 +238,10 @@ function logoArt(w, sizes) {
   if (!l || !/^images\/[\w\-./]+$/.test(l.src || "")) return "";
   const size = Math.min(90, Math.max(10, Number(l.size) || 50));
   const dim = l.tall ? `height:${size * 1.6}%` : `width:${size}%`;
-  return `<div class="logo-art" style="background:${color(l.bg, "#ffffff")}"><img ${imgAttrs(l.src, sizes)} alt="" style="${dim}"></div>`;
+  // ブラウザに伝える表示幅。横長のロゴは面の幅の size%（上限84%）で出るので、その幅を伝える
+  // （実際より小さく伝えると、小さい版が選ばれて引き伸ばされ、粗く見える）
+  const shown = l.tall ? sizes : `${Math.min(size, 84)}vw`;
+  return `<div class="logo-art" style="background:${color(l.bg, "#ffffff")}"><img ${imgAttrs(l.src, shown)} alt="" style="${dim}"></div>`;
 }
 
 // ============================
